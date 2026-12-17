@@ -29,7 +29,7 @@ const pinyonScript = Pinyon_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Honesstudio — Independent Visual Production & Digital Content Agency",
+  title: "Honesstudio",
   description:
     "Honesstudio is an independent creative agency specializing in photography, videography, event documentation, and social media content production.",
   icons: {
