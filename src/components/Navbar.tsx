@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import logoPutih from "@/assets/logo/logoputih.png";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -48,17 +50,18 @@ export default function Navbar() {
               : "border-transparent bg-transparent px-2 py-3"
           }`}
         >
-          {/* Brand Signature */}
+          {/* Brand Logo */}
           <a
             href="#hero"
-            className="group flex items-baseline gap-1.5 text-pine-25 focus:outline-none"
+            aria-label="Honesstudio Home"
+            className="group relative block h-9 w-[144px] shrink-0 overflow-hidden transition-opacity duration-300 hover:opacity-90 focus:outline-none sm:h-10 sm:w-[176px]"
           >
-            <span className="font-sloop text-3xl leading-none text-warm-ivory transition-transform duration-300 group-hover:-rotate-3 sm:text-4xl">
-              H
-            </span>
-            <span className="font-inter-var text-sm font-semibold tracking-[0.22em] uppercase sm:text-base">
-              onesstudio
-            </span>
+            <Image
+              src={logoPutih}
+              alt="Honesstudio"
+              priority
+              className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[145%] max-w-none -translate-x-[50.47%] -translate-y-[47.47%] select-none"
+            />
           </a>
 
           {/* Desktop Navigation */}
