@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Pinyon_Script } from "next/font/google";
+import logoHitamH from "@/assets/logo/logohitamH.png";
 import "./globals.css";
 
 const interVariable = localFont({
@@ -31,6 +32,11 @@ export const metadata: Metadata = {
   title: "Honesstudio — Independent Visual Production & Digital Content Agency",
   description:
     "Honesstudio is an independent creative agency specializing in photography, videography, event documentation, and social media content production.",
+  icons: {
+    icon: [{ url: logoHitamH.src, type: "image/png" }],
+    shortcut: [logoHitamH.src],
+    apple: [{ url: logoHitamH.src, type: "image/png" }],
+  },
   keywords: [
     "Honesstudio",
     "Creative Agency",
