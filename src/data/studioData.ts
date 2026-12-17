@@ -37,6 +37,7 @@ export interface ProcessStage {
   title: string;
   scriptWord: string;
   subtitle: string;
+  shape: "square" | "circle" | "triangle";
   description: string;
   outputs: string[];
 }
@@ -231,39 +232,48 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     step: "01",
-    title: "Creative Planning",
-    scriptWord: "Vision",
-    subtitle: "Discovery, visual strategy & tailored scoping",
+    title: "Pre-Production",
+    scriptWord: "Blueprint",
+    subtitle: "Strategy, Direction & Planning",
+    shape: "square",
     description:
-      "Every meaningful production begins with listening. We align on your brand identity, audience goals, visual tone, and flexible production budget before a single frame is captured.",
-    outputs: ["Creative Brief", "Visual Moodboard", "Tone & Palette Direction", "Production Roadmap"],
+      "Every impactful production begins with thorough planning. From creative concepting, scriptwriting, and visual storyboarding to location scouting, talent casting, and precision scheduling, we collaborate closely with your team to turn ambitious ideas into a clear, actionable blueprint.",
+    outputs: [
+      "Concept & Scriptwriting",
+      "Storyboarding",
+      "Location Scouting & Casting",
+      "Production Scheduling",
+    ],
   },
   {
     step: "02",
-    title: "Content Development",
-    scriptWord: "Blueprint",
-    subtitle: "Concepting, storyboarding & pre-production craft",
+    title: "Production",
+    scriptWord: "Execution",
+    subtitle: "Cinema Capture & Live Documentation",
+    shape: "circle",
     description:
-      "We translate strategy into concrete visual blueprints—building shot lists, treatments, set styling plans, casting notes, and schedules so shoot days flow effortlessly.",
-    outputs: ["Director Treatment", "Detailed Shot List", "Set & Prop Curation", "Shoot Call Sheet"],
+      "On set and on location, we document live events, brand activations, and commercial narratives with composure and precision. Leveraging cinema-grade cameras, refined lighting design, and crisp audio engineering, we capture authentic visuals and sound at their finest.",
+    outputs: [
+      "Live Event Documentation",
+      "Commercial Filming",
+      "Editorial Photography",
+      "High-Fidelity Audio",
+    ],
   },
   {
     step: "03",
-    title: "Production",
-    scriptWord: "Execution",
-    subtitle: "On-set direction, lighting & precision capture",
-    description:
-      "Our agile crew brings concepts to life on stage, on location, or live at your event—balancing technical rigor with an instinct for genuine human moments and atmosphere.",
-    outputs: ["Art & Set Direction", "Photography & Cinema Capture", "Live Event Coverage", "On-Set Tether Review"],
-  },
-  {
-    step: "04",
     title: "Post-Production",
     scriptWord: "Refinement",
-    subtitle: "Editorial finishing, color grading & delivery",
+    subtitle: "Editorial Polish & Visual Finishing",
+    shape: "triangle",
     description:
-      "The story crystallizes in the edit suite. Through tactile pacing, signature filmic color grading, high-end retouching, and tailored aspect ratios, we deliver ready-to-launch visual systems.",
-    outputs: ["Editorial Cut & Pacing", "Color Grading & Retouch", "Sound Design & Mix", "Multi-Format Masters"],
+      "Where captured moments evolve into compelling stories. Through rhythmic editorial cutting, signature color grading, immersive sound design, and refined visual effects, we deliver polished masters tailored to captivate your audience across every platform.",
+    outputs: [
+      "Editorial Cutting",
+      "Color Grading",
+      "Sound Design & Mixing",
+      "Visual Effects & Delivery",
+    ],
   },
 ];
 

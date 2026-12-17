@@ -3,15 +3,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-interface WhatWeDoPillar {
-  number: string;
-  title: string;
-  subtitle: string;
-  shape: "square" | "circle" | "triangle";
-  description: string;
-  capabilities: string[];
-}
-
 const SPECIALIZATIONS = [
   "Event Production",
   "Creative Brand Campaigns",
@@ -21,97 +12,6 @@ const SPECIALIZATIONS = [
   "Commercial Studios",
 ];
 
-const WHAT_WE_DO_PILLARS: WhatWeDoPillar[] = [
-  {
-    number: "01",
-    title: "Pre-Production",
-    subtitle: "Strategy, Direction & Blueprint",
-    shape: "square",
-    description:
-      "Every impactful production begins with thorough planning. From creative concepting, scriptwriting, and visual storyboarding to location scouting, talent casting, and precision scheduling, we collaborate closely with your team to turn ambitious ideas into a clear, actionable blueprint.",
-    capabilities: [
-      "Concept & Scriptwriting",
-      "Storyboarding",
-      "Location Scouting & Casting",
-      "Production Scheduling",
-    ],
-  },
-  {
-    number: "02",
-    title: "Production",
-    subtitle: "Cinema Capture & Live Execution",
-    shape: "circle",
-    description:
-      "On set and on location, we document live events, brand activations, and commercial narratives with composure and precision. Leveraging cinema-grade cameras, refined lighting design, and crisp audio engineering, we capture authentic visuals and sound at their finest.",
-    capabilities: [
-      "Live Event Documentation",
-      "Commercial Filming",
-      "Editorial Photography",
-      "High-Fidelity Audio",
-    ],
-  },
-  {
-    number: "03",
-    title: "Post-Production",
-    subtitle: "Editorial Polish & Visual Finishing",
-    shape: "triangle",
-    description:
-      "Where captured moments evolve into compelling stories. Through rhythmic editorial cutting, signature color grading, immersive sound design, and refined visual effects, we deliver polished masters tailored to captivate your audience across every platform.",
-    capabilities: [
-      "Editorial Cutting",
-      "Color Grading",
-      "Sound Design & Mixing",
-      "Visual Effects & Delivery",
-    ],
-  },
-];
-
-function GeometricBackdrop({ shape }: { shape: WhatWeDoPillar["shape"] }) {
-  if (shape === "square") {
-    return (
-      <svg
-        viewBox="0 0 180 180"
-        className="h-32 w-32 text-pine-100 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:h-36 sm:w-36"
-        aria-hidden="true"
-      >
-        <rect
-          x="12"
-          y="12"
-          width="156"
-          height="156"
-          rx="20"
-          fill="currentColor"
-        />
-      </svg>
-    );
-  }
-
-  if (shape === "circle") {
-    return (
-      <svg
-        viewBox="0 0 180 180"
-        className="h-32 w-32 text-pine-100 transition-transform duration-500 group-hover:scale-105 sm:h-36 sm:w-36"
-        aria-hidden="true"
-      >
-        <circle cx="90" cy="90" r="78" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      viewBox="0 0 180 180"
-      className="h-32 w-32 text-pine-100 transition-transform duration-500 group-hover:translate-x-1 group-hover:scale-105 sm:h-36 sm:w-36"
-      aria-hidden="true"
-    >
-      <path
-        d="M36 22C36 14.5 44.2 9.9 50.6 13.8L158.2 79.8C164.3 83.5 164.3 92.5 158.2 96.2L50.6 162.2C44.2 166.1 36 161.5 36 154V22Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 export default function ManifestoSection() {
   const parallaxWindowRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -120,7 +20,11 @@ export default function ManifestoSection() {
   });
 
   const parallaxY = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
-  const parallaxScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.08, 1.14]);
+  const parallaxScale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    [1.14, 1.08, 1.14]
+  );
 
   return (
     <section
@@ -147,7 +51,7 @@ export default function ManifestoSection() {
           </span>
         </div>
 
-        {/* Part 1: Centered About Block (Elevated Paraphrase of Wix About) */}
+        {/* Centered About Block (Elevated Paraphrase of Wix About) */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -188,10 +92,10 @@ export default function ManifestoSection() {
           </div>
         </motion.div>
 
-        {/* Part 2: Full-Width Scroll-Linked Parallax Window (Between About & What We Do) */}
+        {/* Full-Width Scroll-Linked Parallax Window */}
         <div
           ref={parallaxWindowRef}
-          className="relative my-20 h-[260px] w-full overflow-hidden rounded-[2rem] border border-pine-600/15 bg-pine-950 shadow-[0_28px_70px_rgba(41,82,74,0.18)] sm:my-28 sm:h-[380px] lg:h-[440px]"
+          className="relative mt-20 h-[260px] w-full overflow-hidden rounded-[2rem] border border-pine-600/15 bg-pine-950 shadow-[0_28px_70px_rgba(41,82,74,0.18)] sm:mt-24 sm:h-[380px] lg:h-[440px]"
         >
           <motion.img
             style={{ y: parallaxY, scale: parallaxScale }}
@@ -213,77 +117,6 @@ export default function ManifestoSection() {
             <span className="rounded-full border border-pine-100/30 bg-pine-950/55 px-3.5 py-1.5 font-inter-var text-[10px] tracking-[0.2em] text-pine-100 uppercase backdrop-blur-md">
               Visual Craftsmanship
             </span>
-          </div>
-        </div>
-
-        {/* Part 3: What We Do — 3-Column Horizontal Showcase (Square · Circle · Triangle) */}
-        <div className="pt-2">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.7 }}
-            className="mx-auto mb-16 max-w-2xl text-center"
-          >
-            <p className="font-inter-var text-[11px] font-semibold tracking-[0.24em] text-pine-600 uppercase">
-              End-to-End Production Capabilities
-            </p>
-            <h3 className="mt-2 font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-pine-950 sm:text-5xl">
-              What{" "}
-              <span className="font-sloop inline-block px-1 text-[1.32em] leading-[0.76] text-pine-600">
-                We Do
-              </span>
-            </h3>
-            <p className="mt-3 font-inter-italic text-sm text-pine-600 sm:text-base">
-              Seamless creative execution across every stage of visual production.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10 lg:gap-14">
-            {WHAT_WE_DO_PILLARS.map((pillar, idx) => (
-              <motion.article
-                key={pillar.title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.7,
-                  delay: idx * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative flex flex-col pt-10"
-              >
-                {/* Signature Geometric Shape Layered Behind Heading (Square -> Circle -> Play Triangle) */}
-                <div className="pointer-events-none absolute -top-2 -left-4 z-0 select-none">
-                  <GeometricBackdrop shape={pillar.shape} />
-                </div>
-
-                {/* Foreground Left-Aligned Content */}
-                <div className="relative z-10 pl-3">
-                  <span className="font-inter-italic text-xs font-medium text-pine-500">
-                    {pillar.number} — {pillar.subtitle}
-                  </span>
-                  <h4 className="mt-2 font-inter-var text-2xl font-semibold tracking-tight text-pine-600 sm:text-[1.75rem]">
-                    {pillar.title}
-                  </h4>
-
-                  <p className="mt-5 font-inter-var text-sm leading-[1.8] text-pine-900/85 sm:text-[0.95rem]">
-                    {pillar.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-pine-600/12 pt-5">
-                    {pillar.capabilities.map((cap) => (
-                      <span
-                        key={cap}
-                        className="rounded-full border border-pine-600/15 bg-pine-50/90 px-3 py-1 font-inter-var text-[11px] font-medium text-pine-700"
-                      >
-                        {cap}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
           </div>
         </div>
       </div>

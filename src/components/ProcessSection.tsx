@@ -2,7 +2,56 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { PROCESS_STAGES } from "@/data/studioData";
+import { PROCESS_STAGES, ProcessStage } from "@/data/studioData";
+
+function StageShapeAccent({
+  shape,
+  alignRight,
+}: {
+  shape: ProcessStage["shape"];
+  alignRight: boolean;
+}) {
+  const positionClass = alignRight
+    ? "top-5 left-5"
+    : "top-5 right-5";
+
+  if (shape === "square") {
+    return (
+      <svg
+        viewBox="0 0 120 120"
+        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-100/80 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3`}
+        aria-hidden="true"
+      >
+        <rect x="10" y="10" width="100" height="100" rx="16" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (shape === "circle") {
+    return (
+      <svg
+        viewBox="0 0 120 120"
+        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-100/80 transition-transform duration-500 group-hover:scale-105`}
+        aria-hidden="true"
+      >
+        <circle cx="60" cy="60" r="50" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-100/80 transition-transform duration-500 group-hover:translate-x-1 group-hover:scale-105`}
+      aria-hidden="true"
+    >
+      <path
+        d="M24 16C24 11 29.5 7.9 33.8 10.5L104.2 54.5C108.3 57 108.3 63 104.2 65.5L33.8 109.5C29.5 112.1 24 109 24 104V16Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 export default function ProcessSection() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -28,27 +77,27 @@ export default function ProcessSection() {
           <div className="mb-3 flex items-center gap-3">
             <span className="font-inter-italic text-sm text-pine-600">05 —</span>
             <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-600 uppercase">
-              Flexible Production Workflow
+              What We Do · Production Workflow
             </span>
           </div>
           <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             From{" "}
             <span className="font-sloop text-[1.3em] leading-[0.75] text-pine-600">
-              creative
+              pre-production
             </span>{" "}
-            planning to{" "}
+            to{" "}
             <span className="font-inter-italic font-light text-pine-600">
               post-production.
             </span>
           </h2>
           <p className="mt-5 font-inter-var text-base leading-relaxed text-pine-800/80">
-            Every project is tailored to your goals—whether you engage us for a
-            single focused shoot or full-cycle creative direction, production,
-            and finishing.
+            Seamless end-to-end visual production tailored to bring every
+            client&apos;s vision to life—across conceptual planning, live and
+            commercial capture, and editorial finishing.
           </p>
         </div>
 
-        {/* Scroll-Linked Vertical Timeline */}
+        {/* Scroll-Linked Vertical Timeline (Top-to-Bottom Motion) */}
         <div ref={timelineRef} className="relative">
           {/* Background Static Rail */}
           <div
@@ -86,36 +135,43 @@ export default function ProcessSection() {
                   {/* Card Side */}
                   <div
                     className={`${
-                      isEven ? "md:pr-12 md:text-right" : "md:col-start-2 md:pl-12"
+                      isEven
+                        ? "md:pr-12 md:text-right"
+                        : "md:col-start-2 md:pl-12"
                     }`}
                   >
-                    <div className="rounded-[2rem] border border-pine-600/15 bg-white/85 p-7 shadow-[0_18px_50px_rgba(41,82,74,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-pine-600/35 hover:shadow-[0_24px_60px_rgba(41,82,74,0.14)] sm:p-9">
-                      <span className="font-sloop text-4xl leading-none text-pine-600">
-                        {stage.scriptWord}
-                      </span>
-                      <h3 className="mt-1 font-inter-var text-2xl font-semibold tracking-tight text-pine-950 sm:text-3xl">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-1 font-inter-italic text-sm text-pine-500">
-                        {stage.subtitle}
-                      </p>
-                      <p className="mt-4 font-inter-var text-sm leading-relaxed text-pine-800/85 sm:text-base">
-                        {stage.description}
-                      </p>
+                    <div className="group relative overflow-hidden rounded-[2rem] border border-pine-600/15 bg-white/85 p-7 shadow-[0_18px_50px_rgba(41,82,74,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-pine-600/35 hover:shadow-[0_24px_60px_rgba(41,82,74,0.14)] sm:p-9">
+                      {/* Subtle Geometric Shape Watermark (Square -> Circle -> Play Triangle) */}
+                      <StageShapeAccent shape={stage.shape} alignRight={isEven} />
 
-                      <div
-                        className={`mt-6 flex flex-wrap gap-2 ${
-                          isEven ? "md:justify-end" : "justify-start"
-                        }`}
-                      >
-                        {stage.outputs.map((output) => (
-                          <span
-                            key={output}
-                            className="rounded-full border border-pine-600/15 bg-pine-50 px-3.5 py-1.5 font-inter-var text-xs font-medium text-pine-700"
-                          >
-                            {output}
-                          </span>
-                        ))}
+                      <div className="relative z-10">
+                        <span className="font-sloop text-4xl leading-none text-pine-600">
+                          {stage.scriptWord}
+                        </span>
+                        <h3 className="mt-1 font-inter-var text-2xl font-semibold tracking-tight text-pine-950 sm:text-3xl">
+                          {stage.title}
+                        </h3>
+                        <p className="mt-1 font-inter-italic text-sm text-pine-500">
+                          {stage.subtitle}
+                        </p>
+                        <p className="mt-4 font-inter-var text-sm leading-relaxed text-pine-800/85 sm:text-base">
+                          {stage.description}
+                        </p>
+
+                        <div
+                          className={`mt-6 flex flex-wrap gap-2 ${
+                            isEven ? "md:justify-end" : "justify-start"
+                          }`}
+                        >
+                          {stage.outputs.map((output) => (
+                            <span
+                              key={output}
+                              className="rounded-full border border-pine-600/15 bg-pine-50 px-3.5 py-1.5 font-inter-var text-xs font-medium text-pine-700"
+                            >
+                              {output}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
