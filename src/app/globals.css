@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+  Sloop Script Bold Two Regular:
+  Uses locally installed system font if available, and seamlessly falls back to
+  Pinyon Script (loaded via next/font/google) for authentic copperplate calligraphy.
+  If you add your licensed webfont file into public/fonts/, uncomment the url() lines below.
+*/
+@font-face {
+  font-family: "Sloop Script Bold Two";
+  src:
+    local("Sloop Script Bold Two"),
+    local("Sloop Script Bold Two Regular"),
+    local("SloopScriptBoldTwo-Regular"),
+    local("Sloop Script Two");
+  /*
+    url("/fonts/SloopScriptBoldTwo-Regular.woff2") format("woff2"),
+    url("/fonts/SloopScriptBoldTwo-Regular.ttf") format("truetype"),
+    url("/fonts/SloopScriptBoldTwo-Regular.otf") format("opentype");
+  */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  /* Core Honesstudio #29524A Color Palette & Derivatives */
+  --color-pine-950: #0b1714;
+  --color-pine-900: #122622;
+  --color-pine-800: #1b3933;
+  --color-pine-700: #224740;
+  --color-pine-600: #29524a;
+  --color-pine-500: #376b61;
+  --color-pine-400: #4f877c;
+  --color-pine-300: #77aba0;
+  --color-pine-200: #a9ccc4;
+  --color-pine-100: #d7e7e3;
+  --color-pine-50: #edf4f2;
+  --color-pine-25: #f6faf9;
+  --color-warm-ivory: #f3efe6;
+
+  /* Font Families */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-sloop: "Sloop Script Bold Two", var(--font-pinyon), "Snell Roundhand", cursive;
+}
+
+:root {
+  --pine-950: #0b1714;
+  --pine-900: #122622;
+  --pine-800: #1b3933;
+  --pine-700: #224740;
+  --pine-600: #29524a;
+  --pine-500: #376b61;
+  --pine-400: #4f877c;
+  --pine-300: #77aba0;
+  --pine-200: #a9ccc4;
+  --pine-100: #d7e7e3;
+  --pine-50: #edf4f2;
+  --pine-25: #f6faf9;
+  --warm-ivory: #f3efe6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--pine-950);
+  color: var(--pine-25);
+}
+
+body {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Explicit Typography Utility Classes */
+.font-inter-var {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-style: normal;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 32;
+}
+
+.font-inter-italic {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-style: italic;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 24;
+}
+
+.font-sloop {
+  font-family: "Sloop Script Bold Two", var(--font-pinyon), "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+/* Subtle analog cinema film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(237, 244, 242, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pine-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pine-600);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pine-400);
+}
+
+::selection {
+  background-color: #29524a;
+  color: #f6faf9;
+}

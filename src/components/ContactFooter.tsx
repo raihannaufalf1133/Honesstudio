@@ -1,0 +1,341 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, Instagram, Mail, MapPin, Send } from "lucide-react";
+
+const INQUIRY_SERVICES = [
+  "Photography",
+  "Videography",
+  "Event Documentation",
+  "Social Media Content",
+  "Full Campaign Production",
+];
+
+export default function ContactFooter() {
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Photography",
+  ]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [brand, setBrand] = useState("");
+  const [brief, setBrief] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const toggleService = (service: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(service)
+        ? prev.filter((item) => item !== service)
+        : [...prev, service]
+    );
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setSubmitted(true);
+  };
+
+  return (
+    <footer
+      id="contact"
+      className="relative overflow-hidden bg-pine-950 pt-24 pb-12 text-pine-25 sm:pt-36"
+    >
+      {/* Ambient #29524A glow */}
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-pine-600/25 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+        {/* Main Contact Grid */}
+        <div className="grid grid-cols-1 gap-14 pb-20 lg:grid-cols-12 lg:gap-16">
+          {/* Left Editorial Pitch */}
+          <div className="lg:col-span-5">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="font-inter-italic text-sm text-pine-300">07 —</span>
+              <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-200 uppercase">
+                Start a Conversation
+              </span>
+            </div>
+
+            <h2 className="font-inter-var text-4xl leading-[1.06] font-light tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+              Let&apos;s bring your next{" "}
+              <span className="font-sloop block pt-2 text-[1.35em] leading-[0.78] text-warm-ivory">
+                story to life.
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-md font-inter-var text-sm leading-relaxed text-pine-200/85 sm:text-base">
+              Share your creative goals, timeline, or campaign vision. Our
+              producers will respond with a tailored creative plan and flexible
+              production options.
+            </p>
+
+            {/* Studio Contact Details */}
+            <div className="mt-10 space-y-4 border-t border-pine-300/15 pt-8">
+              <a
+                href="mailto:hello@honesstudio.com"
+                className="group flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                  <Mail className="h-4 w-4 text-pine-300" />
+                </span>
+                <div>
+                  <p className="font-inter-italic text-xs text-pine-300">
+                    New Projects &amp; Bookings
+                  </p>
+                  <p className="font-inter-var text-sm font-medium">
+                    hello@honesstudio.com
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-3.5 text-pine-100">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                  <MapPin className="h-4 w-4 text-pine-300" />
+                </span>
+                <div>
+                  <p className="font-inter-italic text-xs text-pine-300">
+                    Studio Base
+                  </p>
+                  <p className="font-inter-var text-sm font-medium">
+                    Jakarta, Indonesia · Available Worldwide
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="#hero"
+                className="group inline-flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                  <Instagram className="h-4 w-4 text-pine-300" />
+                </span>
+                <div>
+                  <p className="font-inter-italic text-xs text-pine-300">
+                    Visual Journal
+                  </p>
+                  <p className="font-inter-var text-sm font-medium">
+                    @honesstudio
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Interactive Project Brief Form */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7 }}
+              className="rounded-[2rem] border border-pine-300/20 bg-pine-900/75 p-7 shadow-2xl backdrop-blur-xl sm:p-10"
+            >
+              {submitted ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex min-h-[380px] flex-col items-center justify-center text-center"
+                >
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-pine-600 text-warm-ivory shadow-lg">
+                    <CheckCircle2 className="h-8 w-8" />
+                  </span>
+                  <p className="mt-6 font-sloop text-5xl text-warm-ivory">
+                    Thank You
+                  </p>
+                  <h3 className="mt-2 font-inter-var text-2xl font-medium text-pine-25">
+                    Your brief is in good hands, {name}.
+                  </h3>
+                  <p className="mt-3 max-w-md font-inter-var text-sm leading-relaxed text-pine-200/85">
+                    We&apos;ve noted your interest in{" "}
+                    <span className="font-inter-italic text-pine-50">
+                      {selectedServices.length > 0
+                        ? selectedServices.join(", ")
+                        : "Visual Production"}
+                    </span>
+                    . Our creative team will reach out to{" "}
+                    <span className="text-pine-50">{email}</span> within one
+                    business day.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setName("");
+                      setEmail("");
+                      setBrand("");
+                      setBrief("");
+                    }}
+                    className="mt-8 rounded-full border border-pine-300/30 px-6 py-2.5 font-inter-var text-xs font-medium tracking-[0.14em] text-pine-100 uppercase transition-colors hover:bg-pine-600"
+                  >
+                    Send Another Brief
+                  </button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block font-inter-var text-xs font-semibold tracking-[0.18em] text-pine-200 uppercase">
+                      Services Needed
+                    </label>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {INQUIRY_SERVICES.map((service) => {
+                        const active = selectedServices.includes(service);
+                        return (
+                          <button
+                            key={service}
+                            type="button"
+                            onClick={() => toggleService(service)}
+                            className={`rounded-full border px-4 py-2 font-inter-var text-xs transition-all ${
+                              active
+                                ? "border-warm-ivory/60 bg-pine-600 text-pine-25 shadow-sm"
+                                : "border-pine-300/20 bg-pine-950/60 text-pine-200 hover:border-pine-300/45"
+                            }`}
+                          >
+                            {service}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-inter-italic text-xs text-pine-200"
+                      >
+                        Your Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. Raka Pratama"
+                        className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-inter-italic text-xs text-pine-200"
+                      >
+                        Work Email *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@brand.com"
+                        className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-brand"
+                      className="block font-inter-italic text-xs text-pine-200"
+                    >
+                      Brand / Organization
+                    </label>
+                    <input
+                      id="contact-brand"
+                      type="text"
+                      value={brand}
+                      onChange={(e) => setBrand(e.target.value)}
+                      placeholder="Your brand or company name"
+                      className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-brief"
+                      className="block font-inter-italic text-xs text-pine-200"
+                    >
+                      Project Vision &amp; Timeline
+                    </label>
+                    <textarea
+                      id="contact-brief"
+                      rows={4}
+                      value={brief}
+                      onChange={(e) => setBrief(e.target.value)}
+                      placeholder="Tell us about the story you want to create, key deliverables, or target launch date..."
+                      className="mt-2 w-full resize-none rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <p className="font-inter-italic text-xs text-pine-300">
+                      Flexible creative packages tailored to every brief.
+                    </p>
+                    <button
+                      type="submit"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-pine-25 px-7 py-3.5 font-inter-var text-xs font-semibold tracking-[0.14em] text-pine-950 uppercase transition-all hover:bg-warm-ivory hover:shadow-[0_0_28px_rgba(243,239,230,0.25)]"
+                    >
+                      <span>Send Project Brief</span>
+                      <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Architectural Footer Base */}
+        <div className="border-t border-pine-300/15 pt-10">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <a href="#hero" className="inline-flex items-baseline gap-1.5">
+                <span className="font-sloop text-5xl leading-none text-warm-ivory">
+                  H
+                </span>
+                <span className="font-inter-var text-xl font-semibold tracking-[0.22em] text-pine-25 uppercase">
+                  onesstudio
+                </span>
+              </a>
+              <p className="mt-3 max-w-md font-inter-italic text-xs leading-relaxed text-pine-300">
+                Independent Creative Agency — Visual Production &amp; Digital
+                Content. Photography, Videography, Event Documentation &amp;
+                Social Media Content Production.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6">
+              {[
+                { label: "About", href: "#about" },
+                { label: "Services", href: "#services" },
+                { label: "Scroll Reel", href: "#scroll-gallery" },
+                { label: "Carousel", href: "#carousel" },
+                { label: "Process", href: "#process" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-1 font-inter-var text-xs tracking-[0.14em] text-pine-200 uppercase transition-colors hover:text-warm-ivory"
+                >
+                  {item.label}
+                  <ArrowUpRight className="h-3 w-3 opacity-60" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-pine-300/10 pt-6 font-inter-var text-[11px] text-pine-400">
+            <p>© {new Date().getFullYear()} Honesstudio. All rights reserved.</p>
+            <p className="font-inter-italic">
+              Crafted in #29524A · Inter Variable · Inter Italic · Sloop Script
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
