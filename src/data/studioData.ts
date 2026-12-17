@@ -51,6 +51,19 @@ export interface ClientTestimonial {
   projectType: string;
 }
 
+export interface ClientLogoItem {
+  id: string;
+  name: string;
+  sector: string;
+  logo: string;
+  linkedWorkId?: string;
+}
+
+export interface PartnerBadgeItem {
+  name: string;
+  linkedWorkId?: string;
+}
+
 export const STUDIO_SERVICES: ServiceItem[] = [
   {
     id: "photography",
@@ -292,4 +305,235 @@ export const STUDIO_METRICS = [
   { value: 48, suffix: "+", label: "Brand Partners", note: "Hospitality, fashion & lifestyle" },
   { value: 4, suffix: "", label: "Core Disciplines", note: "Photo, film, event & social" },
   { value: 100, suffix: "%", label: "Tailored Approach", note: "From concept to post-production" },
+];
+
+export const FEATURED_CLIENT_LOGOS: ClientLogoItem[] = [
+  {
+    id: "rumah-sehat-jakarta",
+    name: "Rumah Sehat untuk Jakarta",
+    sector: "Public Healthcare",
+    logo: "/images/clients/logo-rumah-sehat-jakarta.jpg",
+  },
+  {
+    id: "jack-daniels",
+    name: "Jack Daniel's",
+    sector: "Global Spirits Brand",
+    logo: "/images/clients/logo-jack-daniels.jpg",
+    linkedWorkId: "client-jack-daniels",
+  },
+  {
+    id: "bank-neo-commerce",
+    name: "Bank Neo Commerce (neo)",
+    sector: "Digital Banking",
+    logo: "/images/clients/logo-neobank.jpg",
+  },
+  {
+    id: "tequila-herradura",
+    name: "Tequila Herradura",
+    sector: "Artisanal Spirits",
+    logo: "/images/clients/logo-herradura.jpg",
+    linkedWorkId: "client-herradura",
+  },
+  {
+    id: "tiffany-and-co",
+    name: "Tiffany & Co.",
+    sector: "Luxury Jewelry",
+    logo: "/images/clients/logo-tiffany.jpg",
+  },
+];
+
+export const CLIENT_PARTNER_BADGES: PartnerBadgeItem[] = [
+  { name: "The Macallan", linkedWorkId: "client-macallan" },
+  { name: "Benriach", linkedWorkId: "client-benriach" },
+  { name: "Henshin Jakarta", linkedWorkId: "client-jack-daniels-henshin" },
+  { name: "Los Vascos", linkedWorkId: "client-los-vascos" },
+  { name: "The Holy Crab", linkedWorkId: "client-holy-crab" },
+  { name: "Sabor Latinoamerica", linkedWorkId: "client-sabor-latinoamerica" },
+  {
+    name: "The Highland Park Resort Bogor",
+    linkedWorkId: "client-highland-park-bogor",
+  },
+];
+
+export const SHOWCASE_CLIENT_WORKS: PortfolioWork[] = [
+  {
+    id: "client-jack-daniels",
+    index: "01",
+    title: "Jack Daniel's — Jakarta Brand Event",
+    scriptWord: "Iconic",
+    client: "Jack Daniel's",
+    category: "Event Documentation",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-jack-daniels.jpg",
+    summary:
+      "Partnership with Jack Daniel's event at Jakarta—capturing vibrant brand activations, atmosphere, and editorial event stills throughout the night.",
+    scope: [
+      "Event Documentation",
+      "Editorial Event Stills",
+      "Brand Activation Coverage",
+      "Color Grading",
+    ],
+    metrics: "Official Jakarta Event Partnership",
+  },
+  {
+    id: "client-macallan",
+    index: "02",
+    title: "The Macallan — Jakarta Tasting Experience",
+    scriptWord: "Refined",
+    client: "The Macallan",
+    category: "Event Documentation",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-macallan.jpg",
+    summary:
+      "Partnership with Macallan event at Jakarta—documenting an intimate single-malt tasting showcase with refined hospitality photography and atmospheric storytelling.",
+    scope: [
+      "Event Documentation",
+      "Luxury Hospitality Stills",
+      "Detail & Pour Photography",
+      "Rapid Press Delivery",
+    ],
+    metrics: "Private Tasting Showcase · Jakarta",
+  },
+  {
+    id: "client-benriach",
+    index: "03",
+    title: "Benriach — Jakarta Showcase",
+    scriptWord: "Crafted",
+    client: "Benriach",
+    category: "Photography",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-benriach.jpg",
+    summary:
+      "Partnership with Benriach event at Jakarta—highlighting craftsmanship, moody ambient lighting, and curated brand moments for digital storytelling.",
+    scope: [
+      "Commercial Photography",
+      "Atmosphere & Lifestyle Stills",
+      "Brand Storytelling",
+      "Post-Production Retouch",
+    ],
+    metrics: "Brand Partnership · Jakarta",
+  },
+  {
+    id: "client-herradura",
+    index: "04",
+    title: "Tequila Herradura — Jakarta Showcase",
+    scriptWord: "Heritage",
+    client: "Tequila Herradura",
+    category: "Event Documentation",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-herradura.jpg",
+    summary:
+      "Partnership with Herradura at Jakarta—capturing signature cocktail moments, heritage agave storytelling, and high-energy guest interactions.",
+    scope: [
+      "Event Documentation",
+      "Cocktail & Product Stills",
+      "Social Recap Visuals",
+      "Editorial Retouching",
+    ],
+    metrics: "Featured Brand Partner · Jakarta",
+  },
+  {
+    id: "client-jack-daniels-henshin",
+    index: "05",
+    title: "Collaboration Jack Daniel's & Henshin Jakarta",
+    scriptWord: "Elevated",
+    client: "Jack Daniel's × Henshin Jakarta",
+    category: "Event Documentation",
+    year: "2024",
+    location: "Henshin, Jakarta",
+    image: "/images/clients/work-jack-daniels-henshin.jpg",
+    summary:
+      "Partnership with Jack Daniel's & Henshin Jakarta—high-altitude nightlife and culinary collaboration captured with crisp editorial flair.",
+    scope: [
+      "Collaboration Coverage",
+      "Nightlife & Venue Stills",
+      "VIP Moment Capture",
+      "Post-Production",
+    ],
+    metrics: "Signature Rooftop Collaboration",
+  },
+  {
+    id: "client-los-vascos",
+    index: "06",
+    title: "Los Vascos — Jakarta Wine Event",
+    scriptWord: "Timeless",
+    client: "Los Vascos",
+    category: "Photography",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-los-vascos.jpg",
+    summary:
+      "Partnership with Los Vascos event at Jakarta—refined visual coverage celebrating Chilean wine heritage, table styling, and guest hospitality.",
+    scope: [
+      "Event Photography",
+      "Table & Wine Styling Stills",
+      "Brand Editorial Assets",
+      "Color Finishing",
+    ],
+    metrics: "Wine Showcase Partnership · Jakarta",
+  },
+  {
+    id: "client-holy-crab",
+    index: "07",
+    title: "The Holy Crab® — Culinary Brand Visuals",
+    scriptWord: "Vibrant",
+    client: "The Holy Crab",
+    category: "Photography",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-holy-crab.jpg",
+    summary:
+      "Editorial venue and dining visuals for The Holy Crab®, highlighting brand character, facade identity, and warm hospitality energy.",
+    scope: [
+      "Hospitality Photography",
+      "Venue & Brand Identity Stills",
+      "Digital Campaign Assets",
+      "Post-Production",
+    ],
+    metrics: "Portfolio Feature · Hospitality",
+  },
+  {
+    id: "client-sabor-latinoamerica",
+    index: "08",
+    title: "Sabor Latinoamerica — Pop-Up & Event Visuals",
+    scriptWord: "Festive",
+    client: "Sabor Latinoamerica",
+    category: "Social Media",
+    year: "2024",
+    location: "Jakarta",
+    image: "/images/clients/work-sabor-latinoamerica.jpg",
+    summary:
+      "Vibrant pop-up van and cultural event content for Sabor Latinoamerica, designed for social media engagement and community storytelling.",
+    scope: [
+      "Social Media Content",
+      "Event & Activation Stills",
+      "Lifestyle Direction",
+      "Digital Grid Assets",
+    ],
+    metrics: "Portfolio Feature · Cultural Pop-Up",
+  },
+  {
+    id: "client-highland-park-bogor",
+    index: "09",
+    title: "The Highland Park Resort — Hotel Bogor",
+    scriptWord: "Scenic",
+    client: "The Highland Park Resort - Hotel Bogor",
+    category: "Videography",
+    year: "2024",
+    location: "Bogor, West Java",
+    image: "/images/clients/work-highland-park-bogor.jpg",
+    summary:
+      "Destination hospitality film production for The Highland Park Resort - Hotel Bogor, showcasing scenic architecture, resort ambiance, and guest experiences.",
+    scope: [
+      "Hospitality Videography",
+      "Location Direction",
+      "Promotional Film Cut",
+      "Color Grading & Audio",
+    ],
+    metrics: "Portfolio Feature · Resort Film",
+  },
 ];

@@ -11,16 +11,18 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  PORTFOLIO_WORKS,
+  CLIENT_PARTNER_BADGES,
+  FEATURED_CLIENT_LOGOS,
   PortfolioWork,
+  SHOWCASE_CLIENT_WORKS,
   ServiceCategory,
 } from "@/data/studioData";
 
 const CATEGORIES: ServiceCategory[] = [
   "All",
+  "Event Documentation",
   "Photography",
   "Videography",
-  "Event Documentation",
   "Social Media",
 ];
 
@@ -37,17 +39,27 @@ export default function CarouselShowcase({
   const [isHovered, setIsHovered] = useState(false);
 
   const filteredWorks = useMemo(() => {
-    if (selectedCategory === "All") return PORTFOLIO_WORKS;
-    return PORTFOLIO_WORKS.filter((w) => w.category === selectedCategory);
+    if (selectedCategory === "All") return SHOWCASE_CLIENT_WORKS;
+    return SHOWCASE_CLIENT_WORKS.filter((w) => w.category === selectedCategory);
   }, [selectedCategory]);
 
   const total = filteredWorks.length;
   const safeIndex = activeIdx % Math.max(total, 1);
-  const activeWork = filteredWorks[safeIndex] ?? PORTFOLIO_WORKS[0];
+  const activeWork = filteredWorks[safeIndex] ?? SHOWCASE_CLIENT_WORKS[0];
 
   const handleCategoryChange = (cat: ServiceCategory) => {
     setSelectedCategory(cat);
     setActiveIdx(0);
+  };
+
+  const jumpToWorkById = (workId?: string) => {
+    if (!workId) return;
+    setSelectedCategory("All");
+    const targetIdx = SHOWCASE_CLIENT_WORKS.findIndex((w) => w.id === workId);
+    if (targetIdx >= 0) {
+      setActiveIdx(targetIdx);
+      setIsAutoPlaying(false);
+    }
   };
 
   const handleNext = useCallback(() => {
@@ -87,7 +99,7 @@ export default function CarouselShowcase({
     <section
       id="carousel"
       className="relative overflow-hidden bg-pine-50 py-24 text-pine-950 sm:py-36"
-      aria-label="Interactive Portfolio Carousel Showcase"
+      aria-label="Client Showcase & Interactive Carousel"
     >
       {/* Subtle tonal orb */}
       <div
@@ -102,16 +114,16 @@ export default function CarouselShowcase({
             <div className="mb-3 flex items-center gap-3">
               <span className="font-inter-italic text-sm text-pine-600">04 —</span>
               <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-600 uppercase">
-                Interactive Carousel Showcase
+                Client Showcase &amp; Recent Works
               </span>
             </div>
             <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-pine-950 sm:text-5xl">
-              Curated{" "}
+              Brands &amp;{" "}
               <span className="font-sloop text-[1.32em] leading-[0.75] text-pine-600">
-                visual
+                client
               </span>{" "}
               <span className="font-inter-italic font-light text-pine-700">
-                stories
+                partnerships
               </span>{" "}
               in motion.
             </h2>
@@ -216,17 +228,17 @@ export default function CarouselShowcase({
                       draggable={false}
                       className="h-full w-full object-cover select-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-pine-950/90 via-pine-950/25 to-pine-950/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-pine-950/92 via-pine-950/30 to-pine-950/15" />
 
                     {/* Top Bar inside Slide */}
                     <div className="absolute top-5 right-5 left-5 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-pine-100/25 bg-pine-950/60 px-3.5 py-1.5 font-inter-var text-[10px] font-semibold tracking-[0.18em] text-pine-50 uppercase backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-pine-100/25 bg-pine-950/65 px-3.5 py-1.5 font-inter-var text-[10px] font-semibold tracking-[0.18em] text-pine-50 uppercase backdrop-blur-md">
                         <Sparkles className="h-3 w-3 text-pine-300" />
                         {work.category}
                       </span>
 
                       {isCenter && (
-                        <span className="rounded-full border border-warm-ivory/30 bg-pine-600/80 px-3.5 py-1.5 font-inter-italic text-xs text-warm-ivory backdrop-blur-md">
+                        <span className="rounded-full border border-warm-ivory/30 bg-pine-600/85 px-3.5 py-1.5 font-inter-italic text-xs text-warm-ivory backdrop-blur-md">
                           Drag or Click to Inspect
                         </span>
                       )}
@@ -242,7 +254,7 @@ export default function CarouselShowcase({
                           {work.title}
                         </h3>
                         <p className="mt-1 font-inter-italic text-xs text-pine-200 sm:text-sm">
-                          {work.client} · {work.location} · {work.year}
+                          {work.client} · {work.location}
                         </p>
                       </div>
 
@@ -339,7 +351,7 @@ export default function CarouselShowcase({
               </div>
 
               {/* Interactive Slide Dots */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {filteredWorks.map((item, idx) => {
                   const active = idx === safeIndex;
                   return (
@@ -350,17 +362,116 @@ export default function CarouselShowcase({
                       aria-label={`Go to ${item.title}`}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         active
-                          ? "w-9 bg-pine-600"
+                          ? "w-8 bg-pine-600"
                           : "w-2 bg-pine-300/70 hover:bg-pine-500"
                       }`}
                     />
                   );
                 })}
                 <span className="ml-2 font-inter-italic text-xs text-pine-600">
-                  0{safeIndex + 1} / 0{total}
+                  {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(total).padStart(2, "0")}
                 </span>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Our Clients Logo Wall & Partner Directory */}
+        <div className="mt-16 rounded-[2rem] border border-pine-600/15 bg-pine-25/90 p-7 shadow-sm sm:p-10">
+          <div className="flex flex-col justify-between gap-4 border-b border-pine-600/12 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-inter-var text-[11px] font-semibold tracking-[0.22em] text-pine-600 uppercase">
+                Our Clients
+              </p>
+              <h3 className="mt-1 font-inter-var text-2xl font-light tracking-tight text-pine-950 sm:text-3xl">
+                Trusted by{" "}
+                <span className="font-sloop text-[1.28em] leading-[0.8] text-pine-600">
+                  remarkable
+                </span>{" "}
+                <span className="font-inter-italic font-light text-pine-700">
+                  brands &amp; partners.
+                </span>
+              </h3>
+            </div>
+            <p className="font-inter-italic text-xs text-pine-600 sm:text-sm">
+              Select a partner below to jump directly to their showcase frame
+            </p>
+          </div>
+
+          {/* 5 Official Client Logos Grid */}
+          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {FEATURED_CLIENT_LOGOS.map((client, idx) => {
+              const isLinkedActive =
+                client.linkedWorkId && activeWork.id === client.linkedWorkId;
+              const WrapperTag = client.linkedWorkId ? "button" : "div";
+
+              return (
+                <motion.div
+                  key={client.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                >
+                  <WrapperTag
+                    {...(client.linkedWorkId
+                      ? {
+                          type: "button" as const,
+                          onClick: () => jumpToWorkById(client.linkedWorkId),
+                        }
+                      : {})}
+                    className={`group flex h-full w-full flex-col items-center justify-between rounded-2xl border bg-white p-5 text-center transition-all duration-300 ${
+                      isLinkedActive
+                        ? "border-pine-600 shadow-[0_12px_30px_rgba(41,82,74,0.16)]"
+                        : "border-pine-600/12 hover:-translate-y-1 hover:border-pine-600/35 hover:shadow-md"
+                    } ${client.linkedWorkId ? "cursor-pointer" : ""}`}
+                  >
+                    <div className="flex h-20 w-full items-center justify-center px-2">
+                      <img
+                        src={client.logo}
+                        alt={client.name}
+                        className="max-h-16 max-w-[130px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="mt-3 border-t border-pine-100 pt-2.5 w-full">
+                      <p className="font-inter-var text-xs font-semibold text-pine-950">
+                        {client.name}
+                      </p>
+                      <p className="mt-0.5 font-inter-italic text-[11px] text-pine-500">
+                        {client.sector}
+                      </p>
+                    </div>
+                  </WrapperTag>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Additional Event & Portfolio Client Partners Strip */}
+          <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-pine-600/12 pt-6">
+            <span className="mr-1 font-inter-italic text-xs text-pine-600">
+              Recent Works &amp; Portfolio Partners:
+            </span>
+            {CLIENT_PARTNER_BADGES.map((partner) => {
+              const isSelected =
+                partner.linkedWorkId && activeWork.id === partner.linkedWorkId;
+              return (
+                <button
+                  key={partner.name}
+                  type="button"
+                  onClick={() => jumpToWorkById(partner.linkedWorkId)}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-inter-var text-xs font-medium transition-all ${
+                    isSelected
+                      ? "border-pine-600 bg-pine-600 text-pine-25 shadow-sm"
+                      : "border-pine-600/20 bg-white text-pine-900 hover:border-pine-600 hover:bg-pine-100/70"
+                  }`}
+                >
+                  <span>{partner.name}</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-65" />
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
