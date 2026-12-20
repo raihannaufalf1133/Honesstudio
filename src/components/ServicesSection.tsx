@@ -32,12 +32,12 @@ export default function ServicesSection() {
             </span>
           </div>
 
-          <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+          <h2 className="font-inter-var text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white uppercase sm:text-5xl lg:text-6xl">
             Four pillars of{" "}
-            <span className="font-sloop text-[1.28em] leading-[0.8] text-warm-ivory">
+            <span className="font-sloop text-[1.28em] leading-[0.8] normal-case text-warm-ivory">
               visual
             </span>{" "}
-            <span className="font-inter-italic font-light text-pine-300">
+            <span className="font-inter-var font-bold text-white">
               production.
             </span>
           </h2>
@@ -79,9 +79,9 @@ export default function ServicesSection() {
                       {service.number}
                     </span>
                     <div>
-                      <h3 className="flex flex-wrap items-baseline gap-x-3 font-inter-var text-2xl font-medium tracking-tight text-pine-25 sm:text-4xl">
+                      <h3 className="flex flex-wrap items-baseline gap-x-3 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-4xl">
                         <span>{service.title}</span>
-                        <span className="font-sloop text-[1.15em] leading-none text-warm-ivory/95">
+                        <span className="font-sloop text-[1.15em] leading-none normal-case text-warm-ivory/95">
                           {service.scriptAccent}
                         </span>
                       </h3>

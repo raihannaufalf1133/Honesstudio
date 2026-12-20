@@ -84,24 +84,24 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Client Stories Carousel */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-200 uppercase">
-                Client Perspectives
-              </span>
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col justify-between py-1 lg:col-span-5">
+            <div>
+              <div className="mb-3 flex items-center gap-3">
+                <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-200 uppercase sm:text-sm">
+                  Client Perspectives
+                </span>
+              </div>
+              <h2 className="font-inter-var text-3xl leading-[1.06] font-bold tracking-[-0.03em] text-white uppercase sm:text-4xl lg:text-[2.65rem] xl:text-5xl">
+                Partnerships built on honest collaboration.
+              </h2>
+              <p className="mt-4 max-w-md font-inter-var text-sm leading-relaxed text-white/65 sm:text-base">
+                Real reflections from brands and partners who trusted
+                Honesstudio to bring their visual stories to life.
+              </p>
             </div>
-            <h2 className="font-inter-var text-3xl leading-tight font-light tracking-[-0.03em] sm:text-4xl">
-              Partnerships built on{" "}
-              <span className="font-sloop text-[1.3em] text-warm-ivory">
-                honest
-              </span>{" "}
-              <span className="font-inter-italic font-light text-pine-200">
-                collaboration.
-              </span>
-            </h2>
 
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 flex items-center gap-3 pt-2 lg:mt-10">
               <button
                 type="button"
                 onClick={prev}
@@ -124,10 +124,10 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-8">
-            <div className="relative min-h-[290px] overflow-hidden rounded-[2rem] border border-white/12 bg-gradient-to-br from-pine-950/75 via-black to-black p-8 sm:p-12">
+          <div className="flex lg:col-span-7">
+            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-white/12 bg-gradient-to-br from-pine-950/75 via-black to-black p-7 sm:p-10">
               <Quote
-                className="absolute top-8 right-8 h-12 w-12 text-pine-500/35"
+                className="absolute top-7 right-7 h-10 w-10 text-pine-500/35 sm:h-12 sm:w-12"
                 aria-hidden="true"
               />
 
@@ -138,13 +138,16 @@ export default function TestimonialsSection() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -28 }}
                   transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex h-full flex-col justify-between"
                 >
-                  <p className="font-sloop text-4xl leading-none text-warm-ivory">
-                    {current.scriptHighlight}
-                  </p>
-                  <blockquote className="mt-4 font-inter-italic text-xl leading-relaxed font-light text-pine-50 sm:text-2xl">
-                    &ldquo;{current.quote}&rdquo;
-                  </blockquote>
+                  <div>
+                    <p className="font-sloop text-4xl leading-none text-warm-ivory">
+                      {current.scriptHighlight}
+                    </p>
+                    <blockquote className="mt-4 font-inter-italic text-lg leading-relaxed font-light text-pine-50 sm:text-xl lg:text-[1.35rem]">
+                      &ldquo;{current.quote}&rdquo;
+                    </blockquote>
+                  </div>
 
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-2 border-pine-300/15 pt-6">
                     <div>

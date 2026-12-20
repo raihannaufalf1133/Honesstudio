@@ -17,10 +17,19 @@ function StageShapeAccent({
     return (
       <svg
         viewBox="0 0 120 120"
-        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-600/25 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3`}
+        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:-rotate-3 group-hover:text-pine-300/80`}
         aria-hidden="true"
       >
-        <rect x="10" y="10" width="100" height="100" rx="16" fill="currentColor" />
+        <rect
+          x="12"
+          y="12"
+          width="96"
+          height="96"
+          rx="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+        />
       </svg>
     );
   }
@@ -29,10 +38,17 @@ function StageShapeAccent({
     return (
       <svg
         viewBox="0 0 120 120"
-        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-600/25 transition-transform duration-500 group-hover:scale-105`}
+        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:text-pine-300/80`}
         aria-hidden="true"
       >
-        <circle cx="60" cy="60" r="50" fill="currentColor" />
+        <circle
+          cx="60"
+          cy="60"
+          r="48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+        />
       </svg>
     );
   }
@@ -40,12 +56,15 @@ function StageShapeAccent({
   return (
     <svg
       viewBox="0 0 120 120"
-      className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-600/25 transition-transform duration-500 group-hover:translate-x-1 group-hover:scale-105`}
+      className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:translate-x-1 group-hover:scale-105 group-hover:text-pine-300/80`}
       aria-hidden="true"
     >
       <path
         d="M24 16C24 11 29.5 7.9 33.8 10.5L104.2 54.5C108.3 57 108.3 63 104.2 65.5L33.8 109.5C29.5 112.1 24 109 24 104V16Z"
-        fill="currentColor"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -70,24 +89,17 @@ export default function ProcessSection() {
       className="relative overflow-hidden border-t-2 border-white/10 bg-black py-24 text-white sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        {/* Header */}
-        <div className="mb-16 max-w-3xl">
-          <div className="mb-3 flex items-center gap-3">
-            <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-200 uppercase">
+        {/* Header (Center-Aligned) */}
+        <div className="mx-auto mb-16 max-w-4xl text-center">
+          <div className="mb-3.5 flex items-center justify-center gap-3">
+            <span className="font-inter-var text-sm font-semibold tracking-[0.24em] text-pine-200 uppercase">
               What We Do · Production Workflow
             </span>
           </div>
-          <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-            From{" "}
-            <span className="font-sloop text-[1.3em] leading-[0.75] text-warm-ivory">
-              pre-production
-            </span>{" "}
-            to{" "}
-            <span className="font-inter-italic font-light text-pine-300">
-              post-production.
-            </span>
+          <h2 className="font-inter-var text-4xl leading-[1.06] font-bold tracking-[-0.03em] text-white uppercase sm:text-6xl lg:text-7xl">
+            From pre-production to post-production.
           </h2>
-          <p className="mt-5 font-inter-var text-base leading-relaxed text-white/70">
+          <p className="mx-auto mt-6 max-w-3xl font-inter-var text-base leading-relaxed text-white/70 sm:text-lg">
             Seamless end-to-end visual production tailored to bring every
             client&apos;s vision to life—across conceptual planning, live and
             commercial capture, and editorial finishing.
@@ -145,7 +157,7 @@ export default function ProcessSection() {
                         <span className="font-sloop text-4xl leading-none text-warm-ivory">
                           {stage.scriptWord}
                         </span>
-                        <h3 className="mt-1 font-inter-var text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                        <h3 className="mt-1 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
                           {stage.title}
                         </h3>
                         <p className="mt-1 font-inter-italic text-sm text-pine-300">

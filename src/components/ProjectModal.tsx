@@ -85,7 +85,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                 </span>
               </div>
 
-              <h3 className="mt-4 font-inter-var text-2xl font-medium tracking-tight text-pine-25 sm:text-3xl">
+              <h3 className="mt-4 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
                 {work.title}
               </h3>
               <p className="mt-1 font-inter-italic text-sm text-pine-300">

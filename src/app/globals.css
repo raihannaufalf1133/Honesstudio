@@ -93,6 +93,7 @@ body {
   font-family: "Sloop Script Bold Two", var(--font-pinyon), "Snell Roundhand", cursive;
   font-weight: 400;
   font-style: normal;
+  text-transform: none;
   letter-spacing: 0.01em;
 }
 

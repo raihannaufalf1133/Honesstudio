@@ -83,12 +83,12 @@ export default function ScrollGallerySection({
                   Scrollable Visual Reel
                 </span>
               </div>
-              <h2 className="font-inter-var text-4xl leading-none font-light tracking-[-0.03em] xl:text-5xl">
+              <h2 className="font-inter-var text-4xl leading-none font-bold tracking-[-0.03em] text-white uppercase xl:text-5xl">
                 Scroll through{" "}
-                <span className="font-sloop text-[1.3em] leading-[0.75] text-warm-ivory">
+                <span className="font-sloop text-[1.3em] leading-[0.75] normal-case text-warm-ivory">
                   selected
                 </span>{" "}
-                <span className="font-inter-italic font-light text-pine-200">
+                <span className="font-inter-var font-bold text-white">
                   productions.
                 </span>
               </h2>
@@ -167,7 +167,7 @@ export default function ScrollGallerySection({
                           {work.location}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-inter-var text-xl font-medium tracking-tight text-pine-25 transition-colors group-hover:text-warm-ivory">
+                      <h3 className="mt-2 font-inter-var text-xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-warm-ivory">
                         {work.title}
                       </h3>
                       <p className="mt-2 line-clamp-2 font-inter-var text-sm leading-relaxed text-pine-200/80">
@@ -220,12 +220,12 @@ export default function ScrollGallerySection({
                 Scrollable Visual Reel
               </span>
             </div>
-            <h2 className="font-inter-var text-3xl leading-tight font-light tracking-[-0.03em] sm:text-4xl">
+            <h2 className="font-inter-var text-3xl leading-tight font-bold tracking-[-0.03em] text-white uppercase sm:text-4xl">
               Swipe through{" "}
-              <span className="font-sloop text-[1.25em] text-warm-ivory">
+              <span className="font-sloop text-[1.25em] normal-case text-warm-ivory">
                 selected
               </span>{" "}
-              <span className="font-inter-italic font-light text-pine-200">
+              <span className="font-inter-var font-bold text-white">
                 productions.
               </span>
             </h2>
@@ -257,7 +257,7 @@ export default function ScrollGallerySection({
                 <p className="font-inter-italic text-xs text-pine-300">
                   {work.index} — {work.client}
                 </p>
-                <h3 className="mt-1.5 font-inter-var text-lg font-medium text-pine-25">
+                <h3 className="mt-1.5 font-inter-var text-lg font-bold text-white uppercase">
                   {work.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 font-inter-var text-xs leading-relaxed text-pine-200/80">

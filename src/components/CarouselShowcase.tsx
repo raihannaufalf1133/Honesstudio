@@ -121,15 +121,8 @@ export default function CarouselShowcase({
                 Client Showcase &amp; Recent Works
               </span>
             </div>
-            <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-white sm:text-5xl">
-              Brands &amp;{" "}
-              <span className="font-sloop text-[1.32em] leading-[0.75] text-warm-ivory">
-                client
-              </span>{" "}
-              <span className="font-inter-italic font-light text-pine-300">
-                partnerships
-              </span>{" "}
-              in motion.
+            <h2 className="font-inter-var text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white uppercase sm:text-5xl">
+              Brands &amp; client partnerships in motion.
             </h2>
           </div>
 
@@ -223,7 +216,7 @@ export default function CarouselShowcase({
                     <p className="font-inter-italic text-xs text-pine-300">
                       {activeWork.client} · {activeWork.location}
                     </p>
-                    <h3 className="mt-1 font-inter-var text-xl leading-snug font-medium tracking-tight text-white">
+                    <h3 className="mt-1 font-inter-var text-xl leading-snug font-bold tracking-tight text-white uppercase">
                       {activeWork.title}
                     </h3>
                     <p className="mt-2.5 font-inter-var text-sm leading-relaxed text-white/75">
@@ -419,7 +412,7 @@ export default function CarouselShowcase({
                         <p className="font-sloop text-4xl leading-none text-warm-ivory lg:text-5xl">
                           {work.scriptWord}
                         </p>
-                        <h3 className="mt-1 font-inter-var text-xl font-medium tracking-tight text-white lg:text-2xl">
+                        <h3 className="mt-1 font-inter-var text-xl font-bold tracking-tight text-white uppercase lg:text-2xl">
                           {work.title}
                         </h3>
                         <p className="mt-1 font-inter-italic text-xs text-pine-200 lg:text-sm">
@@ -556,14 +549,8 @@ export default function CarouselShowcase({
               <p className="font-inter-var text-[11px] font-semibold tracking-[0.22em] text-pine-300 uppercase">
                 Our Clients
               </p>
-              <h3 className="mt-1 font-inter-var text-2xl font-light tracking-tight text-white sm:text-3xl">
-                Trusted by{" "}
-                <span className="font-sloop text-[1.28em] leading-[0.8] text-warm-ivory">
-                  remarkable
-                </span>{" "}
-                <span className="font-inter-italic font-light text-pine-300">
-                  brands &amp; partners.
-                </span>
+              <h3 className="mt-1 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
+                Trusted by remarkable brands &amp; partners.
               </h3>
             </div>
             <p className="font-inter-italic text-xs text-white/55 sm:text-sm">

@@ -60,9 +60,9 @@ export default function ContactFooter() {
               </span>
             </div>
 
-            <h2 className="font-inter-var text-4xl leading-[1.06] font-light tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+            <h2 className="font-inter-var text-4xl leading-[1.06] font-bold tracking-[-0.035em] text-white uppercase sm:text-5xl lg:text-6xl">
               Let&apos;s bring your next{" "}
-              <span className="font-sloop block pt-2 text-[1.35em] leading-[0.78] text-warm-ivory">
+              <span className="font-sloop block pt-2 text-[1.35em] leading-[0.78] normal-case text-warm-ivory">
                 story to life.
               </span>
             </h2>
@@ -146,7 +146,7 @@ export default function ContactFooter() {
                   <p className="mt-6 font-sloop text-5xl text-warm-ivory">
                     Thank You
                   </p>
-                  <h3 className="mt-2 font-inter-var text-2xl font-medium text-pine-25">
+                  <h3 className="mt-2 font-inter-var text-2xl font-bold text-white uppercase">
                     Your brief is in good hands, {name}.
                   </h3>
                   <p className="mt-3 max-w-md font-inter-var text-sm leading-relaxed text-pine-200/85">

@@ -97,14 +97,8 @@ export default function ManifestoSection({
 
           {/* Full-Size Headline, Description & Specializations (Equidistant Between Eyebrow & Cards) */}
           <div className="relative z-10 mx-auto w-full max-w-7xl px-10 text-center">
-            <h2 className="font-inter-var text-3xl leading-[1.06] font-light tracking-[-0.035em] text-white sm:text-4xl lg:whitespace-nowrap lg:text-[clamp(2.25rem,3.5vw,3.5rem)]">
-              A Contemporary{" "}
-              <span className="font-sloop inline-block px-1 text-[1.3em] leading-[0.74] text-warm-ivory">
-                Creative
-              </span>{" "}
-              <span className="font-inter-italic font-light text-pine-300">
-                Production House
-              </span>
+            <h2 className="font-inter-var text-3xl leading-[1.06] font-bold tracking-[-0.03em] text-white uppercase sm:text-4xl lg:whitespace-nowrap lg:text-[clamp(1.75rem,2.75vw,2.95rem)]">
+              A Contemporary Creative Production House
             </h2>
 
             <p className="mx-auto mt-3.5 max-w-4xl font-inter-var text-base leading-[1.68] font-normal text-white/75 sm:text-lg">
@@ -192,7 +186,7 @@ export default function ManifestoSection({
                           {work.location}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-inter-var text-xl font-medium tracking-tight text-pine-25 transition-colors group-hover:text-warm-ivory">
+                      <h3 className="mt-2 font-inter-var text-xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-warm-ivory">
                         {work.title}
                       </h3>
                       <p className="mt-2 line-clamp-2 font-inter-var text-sm leading-relaxed text-pine-200/80">
@@ -250,14 +244,8 @@ export default function ManifestoSection({
           </div>
 
           <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-inter-var text-4xl leading-[1.08] font-light tracking-[-0.035em] text-white sm:text-5xl">
-              A Contemporary{" "}
-              <span className="font-sloop inline-block px-1 text-[1.34em] leading-[0.76] text-warm-ivory">
-                Creative
-              </span>{" "}
-              <span className="font-inter-italic font-light text-pine-300">
-                Production House
-              </span>
+            <h2 className="font-inter-var text-4xl leading-[1.08] font-bold tracking-[-0.035em] text-white uppercase sm:text-5xl">
+              A Contemporary Creative Production House
             </h2>
 
             <p className="mx-auto mt-6 max-w-3xl font-inter-var text-base leading-[1.85] font-normal text-white/75 sm:text-lg">
@@ -316,7 +304,7 @@ export default function ManifestoSection({
                 <p className="font-inter-italic text-xs text-pine-300">
                   {work.index} — {work.client}
                 </p>
-                <h3 className="mt-1.5 font-inter-var text-lg font-medium text-pine-25">
+                <h3 className="mt-1.5 font-inter-var text-lg font-bold text-white uppercase">
                   {work.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 font-inter-var text-xs leading-relaxed text-pine-200/80">

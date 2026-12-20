@@ -100,14 +100,14 @@ export default function HeroSection() {
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="font-inter-var text-4xl leading-[1.03] font-light tracking-[-0.035em] text-pine-25 sm:text-6xl md:text-7xl lg:text-[5.25rem]"
+              className="font-inter-var text-4xl leading-[1.03] font-bold tracking-[-0.035em] text-white uppercase sm:text-6xl md:text-7xl lg:text-[5.25rem]"
             >
               Bringing{" "}
-              <span className="font-sloop relative inline-block px-1.5 text-[1.32em] leading-[0.8] text-warm-ivory">
+              <span className="font-sloop relative inline-block px-1.5 text-[1.32em] leading-[0.8] normal-case text-warm-ivory">
                 meaningful
               </span>{" "}
               <span className="block sm:inline">visual</span>{" "}
-              <span className="font-inter-italic font-light text-pine-200">
+              <span className="font-inter-var font-bold text-white">
                 experiences
               </span>{" "}
               to life.
