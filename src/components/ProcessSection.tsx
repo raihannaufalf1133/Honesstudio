@@ -11,13 +11,16 @@ function StageShapeAccent({
   shape: ProcessStage["shape"];
   alignRight: boolean;
 }) {
-  const positionClass = alignRight ? "top-5 left-5" : "top-5 right-5";
+  const positionClass = alignRight
+    ? "top-5 right-5 md:right-auto md:left-5"
+    : "top-5 right-5";
+  const sizeClass = "h-11 w-11 sm:h-14 sm:w-14 md:h-20 md:w-20";
 
   if (shape === "square") {
     return (
       <svg
         viewBox="0 0 120 120"
-        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:-rotate-3 group-hover:text-pine-300/80`}
+        className={`pointer-events-none absolute ${positionClass} ${sizeClass} text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:-rotate-3 group-hover:text-pine-300/80`}
         aria-hidden="true"
       >
         <rect
@@ -38,7 +41,7 @@ function StageShapeAccent({
     return (
       <svg
         viewBox="0 0 120 120"
-        className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:text-pine-300/80`}
+        className={`pointer-events-none absolute ${positionClass} ${sizeClass} text-pine-400/50 transition-all duration-500 group-hover:scale-105 group-hover:text-pine-300/80`}
         aria-hidden="true"
       >
         <circle
@@ -56,7 +59,7 @@ function StageShapeAccent({
   return (
     <svg
       viewBox="0 0 120 120"
-      className={`pointer-events-none absolute ${positionClass} h-20 w-20 text-pine-400/50 transition-all duration-500 group-hover:translate-x-1 group-hover:scale-105 group-hover:text-pine-300/80`}
+      className={`pointer-events-none absolute ${positionClass} ${sizeClass} text-pine-400/50 transition-all duration-500 group-hover:translate-x-1 group-hover:scale-105 group-hover:text-pine-300/80`}
       aria-hidden="true"
     >
       <path
@@ -154,15 +157,23 @@ export default function ProcessSection() {
                       <StageShapeAccent shape={stage.shape} alignRight={isEven} />
 
                       <div className="relative z-10">
-                        <span className="font-sloop text-4xl leading-none text-warm-ivory">
-                          {stage.scriptWord}
-                        </span>
-                        <h3 className="mt-1 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
-                          {stage.title}
-                        </h3>
-                        <p className="mt-1 font-inter-italic text-sm text-pine-300">
-                          {stage.subtitle}
-                        </p>
+                        <div
+                          className={
+                            isEven
+                              ? "pr-14 sm:pr-16 md:pr-0 md:pl-24"
+                              : "pr-14 sm:pr-16 md:pr-24"
+                          }
+                        >
+                          <span className="font-sloop text-4xl leading-none text-warm-ivory">
+                            {stage.scriptWord}
+                          </span>
+                          <h3 className="mt-1 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
+                            {stage.title}
+                          </h3>
+                          <p className="mt-1 font-inter-italic text-sm text-pine-300">
+                            {stage.subtitle}
+                          </p>
+                        </div>
                         <p className="mt-4 font-inter-var text-sm leading-relaxed text-white/75 sm:text-base">
                           {stage.description}
                         </p>
