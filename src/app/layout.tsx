@@ -58,7 +58,7 @@ export default function RootLayout({
       lang="en"
       className={`${interVariable.variable} ${pinyonScript.variable}`}
     >
-      <body className="bg-pine-950 text-pine-25 antialiased selection:bg-pine-600 selection:text-pine-25">
+      <body className="bg-black text-white antialiased selection:bg-pine-600 selection:text-white">
         {children}
       </body>
     </html>

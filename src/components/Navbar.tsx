@@ -9,7 +9,6 @@ import logoPutih from "@/assets/logo/logoputih.png";
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Scroll Reel", href: "#scroll-gallery" },
   { label: "Showcase", href: "#carousel" },
   { label: "Process", href: "#process" },
 ];
@@ -46,15 +45,15 @@ export default function Navbar() {
         <div
           className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border transition-all duration-500 ${
             scrolled
-              ? "border-pine-300/20 bg-pine-950/82 px-5 py-3 shadow-[0_16px_48px_rgba(6,15,13,0.45)] backdrop-blur-xl"
+              ? "border-white/15 bg-black/85 px-5 py-3 shadow-[0_16px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl"
               : "border-transparent bg-transparent px-2 py-3"
           }`}
         >
-          {/* Brand Logo */}
+          {/* Brand Logo (Matched to Nav Link Scale) */}
           <a
             href="#hero"
             aria-label="Honesstudio Home"
-            className="group relative block h-9 w-[144px] shrink-0 overflow-hidden transition-opacity duration-300 hover:opacity-90 focus:outline-none sm:h-10 sm:w-[176px]"
+            className="group relative block h-6 w-[108px] shrink-0 overflow-hidden transition-opacity duration-300 hover:opacity-90 focus:outline-none sm:h-7 sm:w-[120px]"
           >
             <Image
               src={logoPutih}
@@ -107,7 +106,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-4 top-22 z-40 rounded-3xl border border-pine-300/20 bg-pine-950/95 p-6 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="fixed inset-x-4 top-22 z-40 rounded-3xl border border-white/15 bg-black/95 p-6 shadow-2xl backdrop-blur-2xl md:hidden"
           >
             <nav className="flex flex-col gap-4">
               {NAV_LINKS.map((link, idx) => (
@@ -115,7 +114,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-baseline justify-between border-b border-pine-800/80 pb-3 text-pine-50 transition-colors hover:text-pine-200"
+                  className="flex items-baseline justify-between border-b-2 border-pine-800/80 pb-3 text-pine-50 transition-colors hover:text-pine-200"
                 >
                   <span className="font-inter-var text-lg font-medium tracking-tight">
                     {link.label}

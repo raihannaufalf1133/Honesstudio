@@ -7,7 +7,6 @@ import HeroSection from "@/components/HeroSection";
 import KineticMarquee from "@/components/KineticMarquee";
 import ManifestoSection from "@/components/ManifestoSection";
 import ServicesSection from "@/components/ServicesSection";
-import ScrollGallerySection from "@/components/ScrollGallerySection";
 import CarouselShowcase from "@/components/CarouselShowcase";
 import ProcessSection from "@/components/ProcessSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -20,14 +19,13 @@ export default function HonesstudioExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-pine-950 text-pine-25">
+      <div className="relative min-h-screen bg-black text-white">
         <Navbar />
         <main>
           <HeroSection />
           <KineticMarquee />
-          <ManifestoSection />
+          <ManifestoSection onSelectWork={setSelectedWork} />
           <ServicesSection />
-          <ScrollGallerySection onSelectWork={setSelectedWork} />
           <CarouselShowcase onSelectWork={setSelectedWork} />
           <ProcessSection />
           <TestimonialsSection />

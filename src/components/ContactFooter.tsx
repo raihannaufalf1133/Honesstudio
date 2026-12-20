@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Instagram, Mail, MapPin, Send } from "lucide-react";
+import logoPutih from "@/assets/logo/logoputih.png";
 
 const INQUIRY_SERVICES = [
   "Photography",
@@ -39,11 +41,11 @@ export default function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-pine-950 pt-24 pb-12 text-pine-25 sm:pt-36"
+      className="relative overflow-hidden border-t-2 border-white/10 bg-black pt-24 pb-12 text-white sm:pt-36"
     >
       {/* Ambient #29524A glow */}
       <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-pine-600/25 blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-pine-600/15 blur-3xl"
         aria-hidden="true"
       />
 
@@ -53,7 +55,6 @@ export default function ContactFooter() {
           {/* Left Editorial Pitch */}
           <div className="lg:col-span-5">
             <div className="mb-3 flex items-center gap-3">
-              <span className="font-inter-italic text-sm text-pine-300">07 —</span>
               <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-200 uppercase">
                 Start a Conversation
               </span>
@@ -73,12 +74,12 @@ export default function ContactFooter() {
             </p>
 
             {/* Studio Contact Details */}
-            <div className="mt-10 space-y-4 border-t border-pine-300/15 pt-8">
+            <div className="mt-10 space-y-4 border-t-2 border-pine-300/15 pt-8">
               <a
                 href="mailto:hello@honesstudio.com"
                 className="group flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
                   <Mail className="h-4 w-4 text-pine-300" />
                 </span>
                 <div>
@@ -92,7 +93,7 @@ export default function ContactFooter() {
               </a>
 
               <div className="flex items-center gap-3.5 text-pine-100">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
                   <MapPin className="h-4 w-4 text-pine-300" />
                 </span>
                 <div>
@@ -109,7 +110,7 @@ export default function ContactFooter() {
                 href="#hero"
                 className="group inline-flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine-300/25 bg-pine-900">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
                   <Instagram className="h-4 w-4 text-pine-300" />
                 </span>
                 <div>
@@ -131,7 +132,7 @@ export default function ContactFooter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7 }}
-              className="rounded-[2rem] border border-pine-300/20 bg-pine-900/75 p-7 shadow-2xl backdrop-blur-xl sm:p-10"
+              className="rounded-[2rem] border border-white/12 bg-white/[0.03] p-7 shadow-2xl backdrop-blur-xl sm:p-10"
             >
               {submitted ? (
                 <motion.div
@@ -189,8 +190,8 @@ export default function ContactFooter() {
                             onClick={() => toggleService(service)}
                             className={`rounded-full border px-4 py-2 font-inter-var text-xs transition-all ${
                               active
-                                ? "border-warm-ivory/60 bg-pine-600 text-pine-25 shadow-sm"
-                                : "border-pine-300/20 bg-pine-950/60 text-pine-200 hover:border-pine-300/45"
+                                ? "border-pine-400 bg-pine-600 text-white shadow-sm"
+                                : "border-white/15 bg-black text-white/75 hover:border-pine-400/60 hover:text-white"
                             }`}
                           >
                             {service}
@@ -215,7 +216,7 @@ export default function ContactFooter() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Raka Pratama"
-                        className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                        className="mt-2 w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -232,7 +233,7 @@ export default function ContactFooter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@brand.com"
-                        className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                        className="mt-2 w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -267,7 +268,7 @@ export default function ContactFooter() {
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
                       placeholder="Tell us about the story you want to create, key deliverables, or target launch date..."
-                      className="mt-2 w-full resize-none rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
+                      className="mt-2 w-full resize-none rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
                     />
                   </div>
 
@@ -290,16 +291,19 @@ export default function ContactFooter() {
         </div>
 
         {/* Architectural Footer Base */}
-        <div className="border-t border-pine-300/15 pt-10">
+        <div className="border-t-2 border-pine-300/15 pt-10">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <a href="#hero" className="inline-flex items-baseline gap-1.5">
-                <span className="font-sloop text-5xl leading-none text-warm-ivory">
-                  H
-                </span>
-                <span className="font-inter-var text-xl font-semibold tracking-[0.22em] text-pine-25 uppercase">
-                  onesstudio
-                </span>
+              <a
+                href="#hero"
+                aria-label="Honesstudio Home"
+                className="group relative block h-14 w-[240px] overflow-hidden transition-opacity duration-300 hover:opacity-90 focus:outline-none sm:h-16 sm:w-[290px]"
+              >
+                <Image
+                  src={logoPutih}
+                  alt="Honesstudio"
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[145%] max-w-none -translate-x-[50.47%] -translate-y-[47.47%] select-none"
+                />
               </a>
               <p className="mt-3 max-w-md font-inter-italic text-xs leading-relaxed text-pine-300">
                 Independent Creative Agency — Visual Production &amp; Digital
@@ -312,8 +316,7 @@ export default function ContactFooter() {
               {[
                 { label: "About", href: "#about" },
                 { label: "Services", href: "#services" },
-                { label: "Scroll Reel", href: "#scroll-gallery" },
-                { label: "Carousel", href: "#carousel" },
+                { label: "Showcase", href: "#carousel" },
                 { label: "Process", href: "#process" },
               ].map((item) => (
                 <a
@@ -328,7 +331,7 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-pine-300/10 pt-6 font-inter-var text-[11px] text-pine-400">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-2 border-pine-300/10 pt-6 font-inter-var text-[11px] text-pine-400">
             <p>© {new Date().getFullYear()} Honesstudio. All rights reserved.</p>
             <p className="font-inter-italic">
               Crafted in #29524A · Inter Variable · Inter Italic · Sloop Script

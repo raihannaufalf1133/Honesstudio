@@ -69,7 +69,7 @@ export default function ScrollGallerySection({
   return (
     <section
       id="scroll-gallery"
-      className="relative bg-pine-950 text-pine-25"
+      className="relative border-t-2 border-white/10 bg-black text-white"
       aria-label="Scrollable Horizontal Portfolio Reel"
     >
       {/* Desktop: Pinned Scroll-Linked Horizontal Animation */}
@@ -79,7 +79,6 @@ export default function ScrollGallerySection({
           <div className="mx-auto flex w-full max-w-7xl items-end justify-between px-10">
             <div>
               <div className="mb-2 flex items-center gap-3">
-                <span className="font-inter-italic text-sm text-pine-300">03 —</span>
                 <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-200 uppercase">
                   Scrollable Visual Reel
                 </span>
@@ -96,7 +95,7 @@ export default function ScrollGallerySection({
             </div>
 
             <div className="flex items-center gap-5">
-              <div className="flex items-center gap-2 rounded-full border border-pine-300/20 bg-pine-900/70 px-4 py-2 text-xs text-pine-200">
+              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs text-pine-200">
                 <MoveHorizontal className="h-3.5 w-3.5 text-pine-300" />
                 <span className="font-inter-italic">Scroll down to glide frames</span>
               </div>
@@ -128,16 +127,16 @@ export default function ScrollGallerySection({
                       onSelectWork(work);
                     }
                   }}
-                  className="group relative flex w-[430px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-[2rem] border border-pine-300/15 bg-pine-900/80 transition-all duration-500 hover:border-pine-200/40 hover:bg-pine-900 xl:w-[500px]"
+                  className="group relative flex w-[430px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-white/[0.03] transition-all duration-500 hover:border-pine-400/50 hover:bg-white/[0.06] xl:w-[500px]"
                 >
                   {/* Visual Frame */}
-                  <div className="relative aspect-[16/9] overflow-hidden bg-pine-800">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-black">
                     <img
                       src={work.image}
                       alt={work.title}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-pine-950/80 via-pine-950/15 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
                     {/* Top Meta Badges */}
                     <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
@@ -176,7 +175,7 @@ export default function ScrollGallerySection({
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-pine-300/15 pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t-2 border-pine-300/15 pt-4">
                       <span className="font-inter-italic text-xs text-pine-200">
                         {work.metrics}
                       </span>
@@ -199,7 +198,7 @@ export default function ScrollGallerySection({
             <span className="font-inter-var text-[11px] tracking-[0.2em] text-pine-300 uppercase">
               Filmstrip Progress
             </span>
-            <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-pine-800">
+            <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-white/12">
               <motion.div
                 style={{ scaleX: progressScaleX }}
                 className="h-full origin-left bg-gradient-to-r from-pine-400 via-pine-200 to-warm-ivory"
@@ -217,7 +216,6 @@ export default function ScrollGallerySection({
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-8">
             <div className="mb-2 flex items-center gap-3">
-              <span className="font-inter-italic text-sm text-pine-300">03 —</span>
               <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-200 uppercase">
                 Scrollable Visual Reel
               </span>
@@ -239,7 +237,7 @@ export default function ScrollGallerySection({
             <article
               key={work.id}
               onClick={() => onSelectWork(work)}
-              className="w-[84vw] max-w-[380px] shrink-0 snap-center overflow-hidden rounded-3xl border border-pine-300/15 bg-pine-900"
+              className="w-[84vw] max-w-[380px] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/12 bg-white/[0.03]"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img

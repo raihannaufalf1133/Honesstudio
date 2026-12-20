@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { PORTFOLIO_WORKS, PortfolioWork } from "@/data/studioData";
 
 const SPECIALIZATIONS = [
   "Event Production",
@@ -12,112 +14,317 @@ const SPECIALIZATIONS = [
   "Commercial Studios",
 ];
 
-export default function ManifestoSection() {
-  const parallaxWindowRef = useRef<HTMLDivElement>(null);
+interface ManifestoSectionProps {
+  onSelectWork: (work: PortfolioWork) => void;
+}
+
+export default function ManifestoSection({
+  onSelectWork,
+}: ManifestoSectionProps) {
+  const stickyBlockRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [maxTranslate, setMaxTranslate] = useState(1400);
+
+  // Automatic track width calculation via ResizeObserver
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (!viewportRef.current || !trackRef.current) return;
+      const trackWidth = trackRef.current.scrollWidth;
+      const viewportWidth = viewportRef.current.clientWidth;
+      setMaxTranslate(Math.max(0, trackWidth - viewportWidth + 64));
+    };
+
+    updateDimensions();
+    const ro = new ResizeObserver(updateDimensions);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", updateDimensions);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateDimensions);
+    };
+  }, []);
+
+  // Scroll-to-horizontal motion locked across the entire About Us viewport
   const { scrollYProgress } = useScroll({
-    target: parallaxWindowRef,
-    offset: ["start end", "end start"],
+    target: stickyBlockRef,
+    offset: ["start start", "end end"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
-  const parallaxScale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [1.14, 1.08, 1.14]
-  );
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const x = useTransform(smoothProgress, [0, 1], [0, -maxTranslate]);
+  const progressScaleX = useTransform(smoothProgress, [0, 1], [0.06, 1]);
 
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-pine-25 py-24 text-pine-950 sm:py-36"
+      className="relative overflow-x-clip bg-black text-white"
     >
-      {/* Subtle architectural tonal glow */}
+      {/* Desktop (lg+): Full-Size About Eyebrow + Headline + Description + Full-Size Horizontal Filmstrip Locked Together */}
       <div
-        className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-pine-100/70 blur-3xl"
-        aria-hidden="true"
-      />
+        id="scroll-gallery"
+        ref={stickyBlockRef}
+        aria-label="About Honesstudio and Scrollable Horizontal Portfolio Reel"
+        className="relative hidden h-[300vh] lg:block"
+      >
+        <div className="sticky top-0 flex min-h-screen flex-col justify-between pt-28 pb-5">
+          {/* Subtle #29524A ambient glow */}
+          <div
+            className="pointer-events-none absolute -top-28 left-1/2 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-pine-600/15 blur-3xl"
+            aria-hidden="true"
+          />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
-        {/* Eyebrow Header */}
-        <div className="mb-16 flex flex-wrap items-center justify-between gap-4 border-b border-pine-600/15 pb-6">
-          <div className="flex items-center gap-3">
-            <span className="font-inter-italic text-sm text-pine-600">01 —</span>
-            <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-600 uppercase">
-              About Honesstudio
+          {/* Top Eyebrow Header */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-10">
+            <div className="flex items-center justify-between gap-4 border-b-2 border-white/12 pb-3">
+              <div className="flex items-center gap-3">
+                <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-200 uppercase">
+                  About Honesstudio
+                </span>
+              </div>
+              <span className="font-inter-italic text-xs text-white/55 sm:text-sm">
+                Jakarta-Based Visual &amp; Media Production House
+              </span>
+            </div>
+          </div>
+
+          {/* Full-Size Headline, Description & Specializations (Equidistant Between Eyebrow & Cards) */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-10 text-center">
+            <h2 className="font-inter-var text-3xl leading-[1.06] font-light tracking-[-0.035em] text-white sm:text-4xl lg:whitespace-nowrap lg:text-[clamp(2.25rem,3.5vw,3.5rem)]">
+              A Contemporary{" "}
+              <span className="font-sloop inline-block px-1 text-[1.3em] leading-[0.74] text-warm-ivory">
+                Creative
+              </span>{" "}
+              <span className="font-inter-italic font-light text-pine-300">
+                Production House
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-3.5 max-w-4xl font-inter-var text-base leading-[1.68] font-normal text-white/75 sm:text-lg">
+              <strong className="font-semibold text-white">Honesstudio</strong>{" "}
+              is a Jakarta-based broadcasting and visual media production house
+              dedicated to crafting cinema-grade videography and refined
+              photography. We partner with event production teams, creative
+              brand campaigns, digital agencies, hospitality venues, private
+              celebrations, and commercial studios—delivering bespoke visual
+              work built to surpass expectations and leave a lasting impression.
+            </p>
+
+            {/* Original Full-Size Specialization Pills */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              {SPECIALIZATIONS.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-pine-500/35 bg-pine-950/75 px-4 py-1.5 font-inter-italic text-xs text-pine-100"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Middle: Original Full-Size Horizontal Filmstrip Track (Original Vertical Position) */}
+          <div
+            ref={viewportRef}
+            className="relative z-10 w-full overflow-hidden pl-10 xl:pl-20"
+          >
+            <motion.div
+              ref={trackRef}
+              style={{ x }}
+              className="flex w-max items-stretch gap-8 pr-20"
+            >
+              {PORTFOLIO_WORKS.map((work, i) => (
+                <article
+                  key={work.id}
+                  onClick={() => onSelectWork(work)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onSelectWork(work);
+                    }
+                  }}
+                  className="group relative flex w-[430px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-white/[0.03] transition-all duration-500 hover:border-pine-400/50 hover:bg-white/[0.06] xl:w-[500px]"
+                >
+                  {/* Original Full-Size Visual Frame */}
+                  <div className="relative aspect-[16/9] overflow-hidden bg-black">
+                    <img
+                      src={work.image}
+                      alt={work.title}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+
+                    {/* Top Meta Badges */}
+                    <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                      <span className="rounded-full border border-pine-100/25 bg-pine-950/60 px-3 py-1 font-inter-var text-[10px] font-medium tracking-[0.18em] text-pine-100 uppercase backdrop-blur-md">
+                        {work.category}
+                      </span>
+                      <span className="font-inter-italic text-xs text-pine-100/90">
+                        {work.year}
+                      </span>
+                    </div>
+
+                    {/* Floating Sloop Script Word */}
+                    <div className="absolute bottom-3 left-5">
+                      <span className="font-sloop text-4xl leading-none text-warm-ivory drop-shadow-md">
+                        {work.scriptWord}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Original Full-Size Card Editorial Body */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-baseline justify-between gap-4">
+                        <span className="font-inter-italic text-xs text-pine-300">
+                          {work.index} — {work.client}
+                        </span>
+                        <span className="font-inter-var text-[11px] text-pine-300/80">
+                          {work.location}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-inter-var text-xl font-medium tracking-tight text-pine-25 transition-colors group-hover:text-warm-ivory">
+                        {work.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 font-inter-var text-sm leading-relaxed text-pine-200/80">
+                        {work.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between border-t-2 border-pine-300/15 pt-3.5">
+                      <span className="font-inter-italic text-xs text-pine-200">
+                        {work.metrics}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-inter-var text-xs font-medium tracking-[0.14em] text-warm-ivory uppercase">
+                        View Case
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="sr-only">Project {i + 1}</span>
+                </article>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Bottom Filmstrip Progress Track */}
+          <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center gap-6 px-10">
+            <span className="font-inter-var text-[11px] tracking-[0.2em] text-pine-300 uppercase">
+              Filmstrip Progress
+            </span>
+            <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-white/12">
+              <motion.div
+                style={{ scaleX: progressScaleX }}
+                className="h-full origin-left bg-gradient-to-r from-pine-400 via-pine-200 to-warm-ivory"
+              />
+            </div>
+            <span className="font-inter-italic text-xs text-pine-200">
+              Click any frame for details
             </span>
           </div>
-          <span className="font-inter-italic text-xs text-pine-500 sm:text-sm">
-            Jakarta-Based Visual &amp; Media Production House
-          </span>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet (< lg): Clean Stacked About Intro + Horizontal Touch Snap Strip */}
+      <div className="block py-20 lg:hidden">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-white/12 pb-5">
+            <div className="flex items-center gap-3">
+              <span className="font-inter-var text-xs font-semibold tracking-[0.22em] text-pine-200 uppercase">
+                About Honesstudio
+              </span>
+            </div>
+            <span className="font-inter-italic text-xs text-white/55">
+              Jakarta-Based Visual &amp; Media Production House
+            </span>
+          </div>
+
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-inter-var text-4xl leading-[1.08] font-light tracking-[-0.035em] text-white sm:text-5xl">
+              A Contemporary{" "}
+              <span className="font-sloop inline-block px-1 text-[1.34em] leading-[0.76] text-warm-ivory">
+                Creative
+              </span>{" "}
+              <span className="font-inter-italic font-light text-pine-300">
+                Production House
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-3xl font-inter-var text-base leading-[1.85] font-normal text-white/75 sm:text-lg">
+              <strong className="font-semibold text-white">Honesstudio</strong>{" "}
+              is a Jakarta-based broadcasting and visual media production house
+              dedicated to crafting cinema-grade videography and refined
+              photography. We partner with event production teams, creative
+              brand campaigns, digital agencies, hospitality venues, private
+              celebrations, and commercial studios—delivering bespoke visual
+              work built to surpass expectations and leave a lasting impression.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+              {SPECIALIZATIONS.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-pine-500/35 bg-pine-950/75 px-4 py-1.5 font-inter-italic text-xs text-pine-100"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Centered About Block (Elevated Paraphrase of Wix About) */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-4xl text-center"
-        >
-          <h2 className="font-inter-var text-4xl leading-[1.08] font-light tracking-[-0.035em] text-pine-950 sm:text-5xl lg:text-6xl">
-            A Contemporary{" "}
-            <span className="font-sloop inline-block px-1 text-[1.34em] leading-[0.76] text-pine-600">
-              Creative
-            </span>{" "}
-            <span className="font-inter-italic font-light text-pine-600">
-              Production House
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-8 max-w-3xl font-inter-var text-base leading-[1.85] font-normal text-pine-800/90 sm:text-lg">
-            <strong className="font-semibold text-pine-950">Honesstudio</strong>{" "}
-            is a Jakarta-based broadcasting and visual media production house
-            dedicated to crafting cinema-grade videography and refined
-            photography. We partner with event production teams, creative brand
-            campaigns, digital agencies, hospitality venues, private
-            celebrations, and commercial studios—delivering bespoke visual work
-            built to surpass expectations and leave a lasting impression.
-          </p>
-
-          {/* Specialization Strip */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
-            {SPECIALIZATIONS.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-pine-600/15 bg-white/85 px-4 py-1.5 font-inter-italic text-xs text-pine-700 shadow-2xs"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Full-Width Scroll-Linked Parallax Window */}
-        <div
-          ref={parallaxWindowRef}
-          className="relative mt-20 h-[260px] w-full overflow-hidden rounded-[2rem] border border-pine-600/15 bg-pine-950 shadow-[0_28px_70px_rgba(41,82,74,0.18)] sm:mt-24 sm:h-[380px] lg:h-[440px]"
-        >
-          <motion.img
-            style={{ y: parallaxY, scale: parallaxScale }}
-            src="/images/about-parallax.jpg"
-            alt="Honesstudio cinematic hospitality and event production on set"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-pine-950/65 via-pine-600/15 to-pine-950/20" />
-
-          <div className="absolute right-6 bottom-5 left-6 flex flex-wrap items-end justify-between gap-4 text-pine-25 sm:right-8 sm:bottom-7 sm:left-8">
-            <div>
-              <span className="font-sloop text-3xl leading-none text-warm-ivory sm:text-4xl">
-                Behind Every Frame
-              </span>
-              <p className="mt-1 font-inter-italic text-xs text-pine-100/90 sm:text-sm">
-                Capturing moments at their finest — Jakarta &amp; beyond
-              </p>
-            </div>
-            <span className="rounded-full border border-pine-100/30 bg-pine-950/55 px-3.5 py-1.5 font-inter-var text-[10px] tracking-[0.2em] text-pine-100 uppercase backdrop-blur-md">
-              Visual Craftsmanship
-            </span>
-          </div>
+        <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:px-10">
+          {PORTFOLIO_WORKS.map((work) => (
+            <article
+              key={work.id}
+              onClick={() => onSelectWork(work)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelectWork(work);
+                }
+              }}
+              className="w-[84vw] max-w-[380px] shrink-0 snap-center cursor-pointer overflow-hidden rounded-3xl border border-white/12 bg-white/[0.03]"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={work.image}
+                  alt={work.title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute top-3 left-3 rounded-full bg-pine-950/65 px-3 py-1 font-inter-var text-[10px] tracking-[0.16em] text-pine-100 uppercase backdrop-blur-md">
+                  {work.category}
+                </span>
+                <span className="font-sloop absolute bottom-2 left-4 text-3xl text-warm-ivory">
+                  {work.scriptWord}
+                </span>
+              </div>
+              <div className="p-5">
+                <p className="font-inter-italic text-xs text-pine-300">
+                  {work.index} — {work.client}
+                </p>
+                <h3 className="mt-1.5 font-inter-var text-lg font-medium text-pine-25">
+                  {work.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 font-inter-var text-xs leading-relaxed text-pine-200/80">
+                  {work.summary}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

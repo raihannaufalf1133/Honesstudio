@@ -30,7 +30,7 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative flex min-h-screen w-full items-end overflow-hidden bg-pine-950 pt-28 pb-12 sm:pb-16"
+      className="relative flex min-h-screen w-full items-end overflow-hidden bg-black pt-28 pb-12 sm:pb-16"
     >
       {/* Parallax Cinema Studio Backdrop */}
       <motion.div
@@ -42,9 +42,9 @@ export default function HeroSection() {
           alt="Honesstudio visual production stage bathed in deep pine-emerald cinema lighting"
           className="h-full w-full object-cover object-center opacity-70"
         />
-        {/* Layered #29524A signature atmospheric wash */}
-        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/75 via-pine-600/35 to-pine-950" />
-        <div className="absolute inset-0 bg-gradient-to-r from-pine-950/90 via-pine-900/45 to-pine-950/60" />
+        {/* Layered #29524A signature atmospheric wash fading into pitch black */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-pine-600/20 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/45 to-black/65" />
         <div className="film-grain absolute inset-0 opacity-60" />
       </motion.div>
 
@@ -80,7 +80,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-pine-200/15 pb-5"
+          className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pine-200/15 pb-5"
         >
           <div className="flex items-center gap-3">
             <span className="inline-flex h-2 w-2 rounded-full bg-pine-300 shadow-[0_0_12px_#77aba0]" />
@@ -132,14 +132,14 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-8 border-t border-pine-200/15 pt-7 lg:flex-row lg:items-end"
+          className="flex flex-col justify-between gap-8 border-t-2 border-pine-200/15 pt-7 lg:flex-row lg:items-end"
         >
           {/* Discipline Tags */}
           <div className="flex flex-wrap items-center gap-2.5">
             {DISCIPLINES.map((item, i) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-2 rounded-full border border-pine-300/25 bg-pine-900/55 px-4 py-2 text-xs text-pine-100 backdrop-blur-md"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 px-4 py-2 text-xs text-pine-100 backdrop-blur-md"
               >
                 {i === 0 && <Aperture className="h-3.5 w-3.5 text-pine-300" />}
                 {i === 1 && <Film className="h-3.5 w-3.5 text-pine-300" />}

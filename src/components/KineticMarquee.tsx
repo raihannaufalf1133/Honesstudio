@@ -98,10 +98,10 @@ export default function KineticMarquee() {
   return (
     <section
       aria-label="Honesstudio Disciplines"
-      className="relative overflow-hidden border-y border-pine-300/15 bg-pine-600 py-7 sm:py-9"
+      className="relative overflow-hidden border-y-2 border-white/10 bg-black py-7 sm:py-9"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-pine-600 to-transparent sm:w-36" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-pine-600 to-transparent sm:w-36" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-black to-transparent sm:w-36" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-black to-transparent sm:w-36" />
 
       <div className="space-y-4">
         <VelocityRow baseVelocity={-2.4} items={ROW_TOP} />

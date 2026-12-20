@@ -62,8 +62,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--pine-950);
-  color: var(--pine-25);
+  background-color: #000000;
+  color: #ffffff;
 }
 
 body {
@@ -109,7 +109,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--pine-950);
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {

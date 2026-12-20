@@ -32,7 +32,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-pine-950/85 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={work.title}
@@ -43,7 +43,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-pine-300/25 bg-pine-900 text-pine-25 shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-white/15 bg-[#080b0a] text-white shadow-2xl"
           >
             <button
               type="button"
@@ -54,13 +54,13 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-pine-950">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
               <img
                 src={work.image}
                 alt={work.title}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-pine-900 via-pine-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080b0a] via-black/25 to-transparent" />
               <div className="absolute bottom-5 left-6 sm:left-8">
                 <span className="font-sloop text-5xl leading-none text-warm-ivory">
                   {work.scriptWord}
@@ -96,7 +96,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                 {work.summary}
               </p>
 
-              <div className="mt-7 border-t border-pine-300/15 pt-6">
+              <div className="mt-7 border-t-2 border-pine-300/15 pt-6">
                 <p className="font-inter-var text-[11px] font-semibold tracking-[0.2em] text-pine-300 uppercase">
                   Production Scope
                 </p>

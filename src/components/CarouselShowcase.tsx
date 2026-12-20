@@ -98,12 +98,12 @@ export default function CarouselShowcase({
   return (
     <section
       id="carousel"
-      className="relative overflow-hidden bg-pine-50 py-24 text-pine-950 sm:py-36"
+      className="relative overflow-hidden border-t-2 border-white/10 bg-black py-24 text-white sm:py-36"
       aria-label="Client Showcase & Interactive Carousel"
     >
-      {/* Subtle tonal orb */}
+      {/* Subtle #29524A ambient glow */}
       <div
-        className="pointer-events-none absolute top-12 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-pine-200/35 blur-3xl"
+        className="pointer-events-none absolute top-12 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-pine-600/14 blur-3xl"
         aria-hidden="true"
       />
 
@@ -112,17 +112,16 @@ export default function CarouselShowcase({
         <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span className="font-inter-italic text-sm text-pine-600">04 —</span>
-              <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-600 uppercase">
+              <span className="font-inter-var text-xs font-semibold tracking-[0.24em] text-pine-200 uppercase">
                 Client Showcase &amp; Recent Works
               </span>
             </div>
-            <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-pine-950 sm:text-5xl">
+            <h2 className="font-inter-var text-3xl leading-[1.08] font-light tracking-[-0.03em] text-white sm:text-5xl">
               Brands &amp;{" "}
-              <span className="font-sloop text-[1.32em] leading-[0.75] text-pine-600">
+              <span className="font-sloop text-[1.32em] leading-[0.75] text-warm-ivory">
                 client
               </span>{" "}
-              <span className="font-inter-italic font-light text-pine-700">
+              <span className="font-inter-italic font-light text-pine-300">
                 partnerships
               </span>{" "}
               in motion.
@@ -130,7 +129,7 @@ export default function CarouselShowcase({
           </div>
 
           {/* Animated Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-pine-600/15 bg-pine-25/85 p-1.5 backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/12 bg-white/[0.04] p-1.5 backdrop-blur-md">
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
               return (
@@ -140,8 +139,8 @@ export default function CarouselShowcase({
                   onClick={() => handleCategoryChange(category)}
                   className={`relative rounded-xl px-4 py-2 font-inter-var text-xs font-medium transition-colors ${
                     isSelected
-                      ? "text-pine-25"
-                      : "text-pine-800 hover:text-pine-600"
+                      ? "text-white"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
                   {isSelected && (
@@ -183,7 +182,7 @@ export default function CarouselShowcase({
               const xShift =
                 offset === 0 ? "0%" : offset < 0 ? "-54%" : "54%";
               const scale = isCenter ? 1 : 0.82;
-              const opacity = isCenter ? 1 : 0.45;
+              const opacity = isCenter ? 1 : 0.38;
               const rotateY = offset === 0 ? 0 : offset < 0 ? 14 : -14;
 
               return (
@@ -215,10 +214,10 @@ export default function CarouselShowcase({
                       handleNext();
                     }
                   }}
-                  className={`absolute w-[90%] max-w-[760px] overflow-hidden rounded-[2rem] border bg-pine-950 shadow-[0_32px_90px_rgba(18,38,34,0.28)] ${
+                  className={`absolute w-[90%] max-w-[760px] overflow-hidden rounded-[2rem] border bg-black shadow-[0_32px_90px_rgba(0,0,0,0.85)] ${
                     isCenter
-                      ? "cursor-grab border-pine-600/35 active:cursor-grabbing"
-                      : "cursor-pointer border-pine-600/15"
+                      ? "cursor-grab border-pine-400/45 active:cursor-grabbing"
+                      : "cursor-pointer border-white/12"
                   }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -228,11 +227,11 @@ export default function CarouselShowcase({
                       draggable={false}
                       className="h-full w-full object-cover select-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-pine-950/92 via-pine-950/30 to-pine-950/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/30 to-black/15" />
 
                     {/* Top Bar inside Slide */}
                     <div className="absolute top-5 right-5 left-5 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-pine-100/25 bg-pine-950/65 px-3.5 py-1.5 font-inter-var text-[10px] font-semibold tracking-[0.18em] text-pine-50 uppercase backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 font-inter-var text-[10px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-md">
                         <Sparkles className="h-3 w-3 text-pine-300" />
                         {work.category}
                       </span>
@@ -250,7 +249,7 @@ export default function CarouselShowcase({
                         <p className="font-sloop text-4xl leading-none text-warm-ivory sm:text-5xl">
                           {work.scriptWord}
                         </p>
-                        <h3 className="mt-1 font-inter-var text-xl font-medium tracking-tight text-pine-25 sm:text-2xl">
+                        <h3 className="mt-1 font-inter-var text-xl font-medium tracking-tight text-white sm:text-2xl">
                           {work.title}
                         </h3>
                         <p className="mt-1 font-inter-italic text-xs text-pine-200 sm:text-sm">
@@ -265,7 +264,7 @@ export default function CarouselShowcase({
                             e.stopPropagation();
                             onSelectWork(work);
                           }}
-                          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-pine-25 px-4 py-2.5 font-inter-var text-[11px] font-semibold tracking-[0.14em] text-pine-950 uppercase transition-colors hover:bg-warm-ivory sm:self-end"
+                          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-4 py-2.5 font-inter-var text-[11px] font-semibold tracking-[0.14em] text-black uppercase transition-colors hover:bg-warm-ivory sm:self-end"
                         >
                           Case Study
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -279,7 +278,7 @@ export default function CarouselShowcase({
           </div>
 
           {/* Synchronized Editorial Caption + Controls Bar */}
-          <div className="mt-8 grid grid-cols-1 items-center gap-6 rounded-3xl border border-pine-600/15 bg-pine-25 p-6 shadow-sm md:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/12 bg-white/[0.03] p-6 md:grid-cols-12">
             {/* Active Description */}
             <div className="md:col-span-7">
               <AnimatePresence mode="wait">
@@ -290,14 +289,14 @@ export default function CarouselShowcase({
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <p className="font-inter-var text-sm leading-relaxed text-pine-900">
+                  <p className="font-inter-var text-sm leading-relaxed text-white/80">
                     {activeWork.summary}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {activeWork.scope.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-pine-600/15 bg-pine-50 px-3 py-1 font-inter-italic text-xs text-pine-700"
+                        className="rounded-full border border-pine-500/30 bg-pine-950/70 px-3 py-1 font-inter-italic text-xs text-pine-200"
                       >
                         {tag}
                       </span>
@@ -313,7 +312,7 @@ export default function CarouselShowcase({
                 <button
                   type="button"
                   onClick={() => setIsAutoPlaying((prev) => !prev)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-pine-600/20 bg-pine-50 px-4 font-inter-var text-xs font-medium text-pine-800 transition-colors hover:border-pine-600 hover:bg-pine-100"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-black px-4 font-inter-var text-xs font-medium text-white/85 transition-colors hover:border-pine-400 hover:bg-pine-950"
                   aria-label={isAutoPlaying ? "Pause autoplay" : "Start autoplay"}
                 >
                   {isAutoPlaying ? (
@@ -333,7 +332,7 @@ export default function CarouselShowcase({
                   type="button"
                   onClick={handlePrev}
                   disabled={total <= 1}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-pine-600/25 bg-pine-25 text-pine-900 transition-all hover:bg-pine-600 hover:text-pine-25 disabled:opacity-40"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black text-white transition-all hover:border-pine-400 hover:bg-pine-600 disabled:opacity-40"
                   aria-label="Previous slide"
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -343,7 +342,7 @@ export default function CarouselShowcase({
                   type="button"
                   onClick={handleNext}
                   disabled={total <= 1}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-pine-600 text-pine-25 transition-all hover:bg-pine-700 disabled:opacity-40"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-pine-600 text-white transition-all hover:bg-pine-500 disabled:opacity-40"
                   aria-label="Next slide"
                 >
                   <ArrowRight className="h-4 w-4" />
@@ -362,13 +361,13 @@ export default function CarouselShowcase({
                       aria-label={`Go to ${item.title}`}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         active
-                          ? "w-8 bg-pine-600"
-                          : "w-2 bg-pine-300/70 hover:bg-pine-500"
+                          ? "w-8 bg-pine-400"
+                          : "w-2 bg-white/25 hover:bg-pine-300"
                       }`}
                     />
                   );
                 })}
-                <span className="ml-2 font-inter-italic text-xs text-pine-600">
+                <span className="ml-2 font-inter-italic text-xs text-pine-300">
                   {String(safeIndex + 1).padStart(2, "0")} /{" "}
                   {String(total).padStart(2, "0")}
                 </span>
@@ -378,28 +377,28 @@ export default function CarouselShowcase({
         </div>
 
         {/* Our Clients Logo Wall & Partner Directory */}
-        <div className="mt-16 rounded-[2rem] border border-pine-600/15 bg-pine-25/90 p-7 shadow-sm sm:p-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-pine-600/12 pb-6 sm:flex-row sm:items-end">
+        <div className="mt-16 rounded-[2rem] border border-white/12 bg-white/[0.03] p-7 sm:p-10">
+          <div className="flex flex-col justify-between gap-4 border-b-2 border-white/10 pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-inter-var text-[11px] font-semibold tracking-[0.22em] text-pine-600 uppercase">
+              <p className="font-inter-var text-[11px] font-semibold tracking-[0.22em] text-pine-300 uppercase">
                 Our Clients
               </p>
-              <h3 className="mt-1 font-inter-var text-2xl font-light tracking-tight text-pine-950 sm:text-3xl">
+              <h3 className="mt-1 font-inter-var text-2xl font-light tracking-tight text-white sm:text-3xl">
                 Trusted by{" "}
-                <span className="font-sloop text-[1.28em] leading-[0.8] text-pine-600">
+                <span className="font-sloop text-[1.28em] leading-[0.8] text-warm-ivory">
                   remarkable
                 </span>{" "}
-                <span className="font-inter-italic font-light text-pine-700">
+                <span className="font-inter-italic font-light text-pine-300">
                   brands &amp; partners.
                 </span>
               </h3>
             </div>
-            <p className="font-inter-italic text-xs text-pine-600 sm:text-sm">
+            <p className="font-inter-italic text-xs text-white/55 sm:text-sm">
               Select a partner below to jump directly to their showcase frame
             </p>
           </div>
 
-          {/* 5 Official Client Logos Grid */}
+          {/* 5 Official Client Logos Grid (Monochrome White on Pitch Black) */}
           <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {FEATURED_CLIENT_LOGOS.map((client, idx) => {
               const isLinkedActive =
@@ -421,24 +420,24 @@ export default function CarouselShowcase({
                           onClick: () => jumpToWorkById(client.linkedWorkId),
                         }
                       : {})}
-                    className={`group flex h-full w-full flex-col items-center justify-between rounded-2xl border bg-white p-5 text-center transition-all duration-300 ${
+                    className={`group flex h-full w-full flex-col items-center justify-between rounded-2xl border bg-black p-5 text-center transition-all duration-300 ${
                       isLinkedActive
-                        ? "border-pine-600 shadow-[0_12px_30px_rgba(41,82,74,0.16)]"
-                        : "border-pine-600/12 hover:-translate-y-1 hover:border-pine-600/35 hover:shadow-md"
+                        ? "border-pine-400 shadow-[0_12px_32px_rgba(41,82,74,0.35)]"
+                        : "border-white/12 hover:-translate-y-1 hover:border-pine-400/50"
                     } ${client.linkedWorkId ? "cursor-pointer" : ""}`}
                   >
                     <div className="flex h-20 w-full items-center justify-center px-2">
                       <img
                         src={client.logo}
                         alt={client.name}
-                        className="max-h-16 max-w-[130px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                        className="max-h-16 max-w-[130px] object-contain invert brightness-110 contrast-125 mix-blend-screen transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <div className="mt-3 border-t border-pine-100 pt-2.5 w-full">
-                      <p className="font-inter-var text-xs font-semibold text-pine-950">
+                    <div className="mt-3 w-full border-t-2 border-white/10 pt-2.5">
+                      <p className="font-inter-var text-xs font-semibold text-white">
                         {client.name}
                       </p>
-                      <p className="mt-0.5 font-inter-italic text-[11px] text-pine-500">
+                      <p className="mt-0.5 font-inter-italic text-[11px] text-white/55">
                         {client.sector}
                       </p>
                     </div>
@@ -449,8 +448,8 @@ export default function CarouselShowcase({
           </div>
 
           {/* Additional Event & Portfolio Client Partners Strip */}
-          <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-pine-600/12 pt-6">
-            <span className="mr-1 font-inter-italic text-xs text-pine-600">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t-2 border-white/10 pt-6">
+            <span className="mr-1 font-inter-italic text-xs text-white/55">
               Recent Works &amp; Portfolio Partners:
             </span>
             {CLIENT_PARTNER_BADGES.map((partner) => {
@@ -463,8 +462,8 @@ export default function CarouselShowcase({
                   onClick={() => jumpToWorkById(partner.linkedWorkId)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-inter-var text-xs font-medium transition-all ${
                     isSelected
-                      ? "border-pine-600 bg-pine-600 text-pine-25 shadow-sm"
-                      : "border-pine-600/20 bg-white text-pine-900 hover:border-pine-600 hover:bg-pine-100/70"
+                      ? "border-pine-400 bg-pine-600 text-white shadow-sm"
+                      : "border-white/15 bg-black text-white/80 hover:border-pine-400 hover:bg-pine-950 hover:text-white"
                   }`}
                 >
                   <span>{partner.name}</span>
