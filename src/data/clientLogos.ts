@@ -68,12 +68,12 @@ import logoLeCordonBleu from "@/assets/logo client/school/Le Cordon Bleu.png";
 export type ClientLogoCategory =
   | "All"
   | "Brand"
-  | "Spirits & Cigars"
+  | "Education"
   | "Event"
   | "F&B Distributor"
-  | "MICE"
   | "Food & Beverage"
-  | "School";
+  | "MICE"
+  | "Spirits & Cigars";
 
 export interface ClientBrandLogo {
   id: string;
@@ -86,11 +86,11 @@ export interface ClientBrandLogo {
 export const CLIENT_LOGO_CATEGORIES: ClientLogoCategory[] = [
   "All",
   "Brand",
+  "Education",
   "Event",
   "F&B Distributor",
   "Food & Beverage",
   "MICE",
-  "School",
   "Spirits & Cigars",
 ];
 
@@ -157,6 +157,6 @@ export const CLIENT_BRAND_LOGOS: ClientBrandLogo[] = [
   { id: "outlet-puero", name: "Puero", category: "Food & Beverage", image: logoPuero },
   { id: "outlet-the-concierge-bar", name: "The Concierge Bar", category: "Food & Beverage", image: logoConciergeBar },
 
-  // School
-  { id: "school-le-cordon-bleu", name: "Le Cordon Bleu", category: "School", image: logoLeCordonBleu },
+  // Education
+  { id: "school-le-cordon-bleu", name: "Le Cordon Bleu", category: "Education", image: logoLeCordonBleu },
 ];

@@ -345,23 +345,6 @@ export default function ClientsSection() {
     return rows;
   }, [shuffledAllLogos]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<ClientLogoCategory, number> = {
-      All: CLIENT_BRAND_LOGOS.length,
-      Brand: 0,
-      "Spirits & Cigars": 0,
-      Event: 0,
-      "F&B Distributor": 0,
-      MICE: 0,
-      "Food & Beverage": 0,
-      School: 0,
-    };
-    for (const item of CLIENT_BRAND_LOGOS) {
-      counts[item.category] += 1;
-    }
-    return counts;
-  }, []);
-
   const syncScrollState = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -485,10 +468,8 @@ export default function ClientsSection() {
               </h2>
               <p className="mt-2 font-inter-italic text-xs text-white/55 sm:text-sm">
                 {isAllMode
-                  ? `Hold to pause or swipe any row — ${filteredLogos.length} brands`
-                  : `Slide or browse by category — ${filteredLogos.length} brand${
-                      filteredLogos.length === 1 ? "" : "s"
-                    } shown`}
+                  ? "Hold to pause or swipe any row"
+                  : "Slide or browse by category"}
               </p>
             </div>
 
@@ -561,16 +542,7 @@ export default function ClientsSection() {
                       className="absolute inset-0 rounded-xl bg-pine-600"
                     />
                   )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <span>{category}</span>
-                    <span
-                      className={`text-[10px] ${
-                        isSelected ? "text-pine-100" : "text-white/40"
-                      }`}
-                    >
-                      ({categoryCounts[category]})
-                    </span>
-                  </span>
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
