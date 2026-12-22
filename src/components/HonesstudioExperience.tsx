@@ -8,6 +8,7 @@ import KineticMarquee from "@/components/KineticMarquee";
 import ManifestoSection from "@/components/ManifestoSection";
 import ServicesSection from "@/components/ServicesSection";
 import CarouselShowcase from "@/components/CarouselShowcase";
+import ClientsSection from "@/components/ClientsSection";
 import ProcessSection from "@/components/ProcessSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactFooter from "@/components/ContactFooter";
@@ -27,6 +28,7 @@ export default function HonesstudioExperience() {
           <ManifestoSection onSelectWork={setSelectedWork} />
           <ServicesSection />
           <CarouselShowcase onSelectWork={setSelectedWork} />
+          <ClientsSection />
           <ProcessSection />
           <TestimonialsSection />
         </main>

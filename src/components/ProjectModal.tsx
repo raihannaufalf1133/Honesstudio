@@ -72,7 +72,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="rounded-full bg-pine-600 px-3.5 py-1 font-inter-var text-[11px] font-semibold tracking-[0.16em] text-pine-25 uppercase">
-                    {work.category}
+                    {work.displayCategory ?? work.category}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-inter-italic text-xs text-pine-200">
                     <MapPin className="h-3.5 w-3.5 text-pine-300" />

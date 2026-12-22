@@ -11,8 +11,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  CLIENT_PARTNER_BADGES,
-  FEATURED_CLIENT_LOGOS,
   PortfolioWork,
   SHOWCASE_CLIENT_WORKS,
   ServiceCategory,
@@ -52,17 +50,6 @@ export default function CarouselShowcase({
     setSelectedCategory(cat);
     setDirection(1);
     setActiveIdx(0);
-  };
-
-  const jumpToWorkById = (workId?: string) => {
-    if (!workId) return;
-    setSelectedCategory("All");
-    const targetIdx = SHOWCASE_CLIENT_WORKS.findIndex((w) => w.id === workId);
-    if (targetIdx >= 0) {
-      setDirection(targetIdx >= safeIndex ? 1 : -1);
-      setActiveIdx(targetIdx);
-      setIsAutoPlaying(false);
-    }
   };
 
   const handleNext = useCallback(() => {
@@ -195,7 +182,7 @@ export default function CarouselShowcase({
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-inter-var text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md">
                       <Sparkles className="h-3 w-3 shrink-0 text-pine-300" />
-                      {activeWork.category}
+                      {activeWork.displayCategory ?? activeWork.category}
                     </span>
                     <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-inter-italic text-[11px] text-pine-200 backdrop-blur-md">
                       {String(safeIndex + 1).padStart(2, "0")} /{" "}
@@ -396,7 +383,7 @@ export default function CarouselShowcase({
                     <div className="absolute top-5 right-5 left-5 flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 font-inter-var text-[10px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-md">
                         <Sparkles className="h-3 w-3 text-pine-300" />
-                        {work.category}
+                        {work.displayCategory ?? work.category}
                       </span>
 
                       {isCenter && (
@@ -539,99 +526,6 @@ export default function CarouselShowcase({
                 </span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Our Clients Logo Wall & Partner Directory */}
-        <div className="mt-12 rounded-[1.75rem] border border-white/12 bg-white/[0.03] p-5 sm:mt-16 sm:rounded-[2rem] sm:p-10">
-          <div className="flex flex-col justify-between gap-3 border-b-2 border-white/10 pb-5 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
-            <div>
-              <p className="font-inter-var text-[11px] font-semibold tracking-[0.22em] text-pine-300 uppercase">
-                Our Clients
-              </p>
-              <h3 className="mt-1 font-inter-var text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl">
-                Trusted by remarkable brands &amp; partners.
-              </h3>
-            </div>
-            <p className="font-inter-italic text-xs text-white/55 sm:text-sm">
-              Select a partner below to jump directly to their showcase frame
-            </p>
-          </div>
-
-          {/* 5 Official Client Logos Grid (Balanced Mobile & Desktop) */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-            {FEATURED_CLIENT_LOGOS.map((client, idx) => {
-              const isLinkedActive =
-                client.linkedWorkId && activeWork.id === client.linkedWorkId;
-              const WrapperTag = client.linkedWorkId ? "button" : "div";
-
-              return (
-                <motion.div
-                  key={client.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: idx * 0.06 }}
-                  className="last:col-span-2 sm:last:col-span-1"
-                >
-                  <WrapperTag
-                    {...(client.linkedWorkId
-                      ? {
-                          type: "button" as const,
-                          onClick: () => jumpToWorkById(client.linkedWorkId),
-                        }
-                      : {})}
-                    className={`group flex h-full w-full flex-col items-center justify-between rounded-2xl border bg-black p-4 text-center transition-all duration-300 sm:p-5 ${
-                      isLinkedActive
-                        ? "border-pine-400 shadow-[0_12px_32px_rgba(41,82,74,0.35)]"
-                        : "border-white/12 hover:-translate-y-1 hover:border-pine-400/50"
-                    } ${client.linkedWorkId ? "cursor-pointer" : ""}`}
-                  >
-                    <div className="flex h-14 w-full items-center justify-center px-2 sm:h-20">
-                      <img
-                        src={client.logo}
-                        alt={client.name}
-                        className="max-h-12 max-w-full object-contain invert brightness-110 contrast-125 mix-blend-screen transition-transform duration-300 group-hover:scale-105 sm:max-h-16 sm:max-w-[130px]"
-                      />
-                    </div>
-                    <div className="mt-3 w-full border-t-2 border-white/10 pt-2.5">
-                      <p className="font-inter-var text-xs leading-snug font-semibold text-white">
-                        {client.name}
-                      </p>
-                      <p className="mt-0.5 font-inter-italic text-[11px] text-white/55">
-                        {client.sector}
-                      </p>
-                    </div>
-                  </WrapperTag>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Additional Event & Portfolio Client Partners Strip */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-t-2 border-white/10 pt-5 sm:mt-7 sm:gap-2.5 sm:pt-6">
-            <span className="mr-1 w-full font-inter-italic text-xs text-white/55 sm:w-auto">
-              Recent Works &amp; Portfolio Partners:
-            </span>
-            {CLIENT_PARTNER_BADGES.map((partner) => {
-              const isSelected =
-                partner.linkedWorkId && activeWork.id === partner.linkedWorkId;
-              return (
-                <button
-                  key={partner.name}
-                  type="button"
-                  onClick={() => jumpToWorkById(partner.linkedWorkId)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-inter-var text-[11px] font-medium transition-all sm:px-3.5 sm:text-xs ${
-                    isSelected
-                      ? "border-pine-400 bg-pine-600 text-white shadow-sm"
-                      : "border-white/15 bg-black text-white/80 hover:border-pine-400 hover:bg-pine-950 hover:text-white"
-                  }`}
-                >
-                  <span>{partner.name}</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-65" />
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>

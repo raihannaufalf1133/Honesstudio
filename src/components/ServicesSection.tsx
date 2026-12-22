@@ -35,7 +35,7 @@ export default function ServicesSection() {
           <h2 className="font-inter-var text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white uppercase sm:text-5xl lg:text-6xl">
             Four pillars of{" "}
             <span className="font-sloop text-[1.28em] leading-[0.8] normal-case text-warm-ivory">
-              visual
+              Visual
             </span>{" "}
             <span className="font-inter-var font-bold text-white">
               production.
