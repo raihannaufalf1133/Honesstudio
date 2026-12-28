@@ -1,41 +1,45 @@
 import type { StaticImageData } from "next/image";
 
 // Brand
+import logoCheongsamIndonesia from "@/assets/logo client/brand/Cheongsam_Indonesia_Logo.png";
 import logoRealme from "@/assets/logo client/brand/realme.png";
-import logoTiffany from "@/assets/logo client/brand/Tiffany & Co.png";
+import logoRonaliLiu from "@/assets/logo client/brand/Ronali_Liu.png";
+import logoTiffany from "@/assets/logo client/brand/Tiffany_Co.png";
 
 // Spirits & Cigars (folder: brand alkohol)
 import logoAberfeldy from "@/assets/logo client/brand alkohol/Aberfeldy.png";
-import logoBuffaloTrace from "@/assets/logo client/brand alkohol/Buffalo Trace.png";
-import logoEastIndies from "@/assets/logo client/brand alkohol/East Indies.png";
-import logoFlorDeCana from "@/assets/logo client/brand alkohol/Flor De Cana.png";
-import logoFordsGin from "@/assets/logo client/brand alkohol/Fords Gin.png";
-import logoFourPillars from "@/assets/logo client/brand alkohol/Four Pillars.png";
+import logoBuffaloTrace from "@/assets/logo client/brand alkohol/Buffalo_Trace.png";
+import logoEastIndies from "@/assets/logo client/brand alkohol/East_Indies.png";
+import logoFlorDeCana from "@/assets/logo client/brand alkohol/Flor_De_Cana.png";
+import logoFordsGin from "@/assets/logo client/brand alkohol/Fords_Gin.png";
+import logoFourPillars from "@/assets/logo client/brand alkohol/Four_Pillars.png";
 import logoGiffard from "@/assets/logo client/brand alkohol/Giffard.png";
 import logoGlendronach from "@/assets/logo client/brand alkohol/Glendronach.png";
 import logoHerradura from "@/assets/logo client/brand alkohol/Herradura.png";
-import logoJackDaniels from "@/assets/logo client/brand alkohol/Jack Daniels.png";
+import logoJackDaniels from "@/assets/logo client/brand alkohol/Jack_Daniels.png";
 import logoJinro from "@/assets/logo client/brand alkohol/Jinro.png";
-import logoJtRoyale from "@/assets/logo client/brand alkohol/JT ROYALE.png";
+import logoJtRoyale from "@/assets/logo client/brand alkohol/JT_ROYALE.png";
 import logoMacallan from "@/assets/logo client/brand alkohol/Macallan.png";
 import logoMonin from "@/assets/logo client/brand alkohol/Monin.png";
-import logoNusaCana from "@/assets/logo client/brand alkohol/Nusa Cana.png";
+import logoNusaCana from "@/assets/logo client/brand alkohol/Nusa_Cana.png";
 import logoPatron from "@/assets/logo client/brand alkohol/Patron.png";
 
 // Event
 import logoFhi from "@/assets/logo client/event/FHI.png";
 import logoIdetimur from "@/assets/logo client/event/Idetimur.png";
-import logoIndustryNight from "@/assets/logo client/event/Industry Night.png";
-import logoKristaInterfood from "@/assets/logo client/event/KRISTA InterFOOD.png";
-import logoPestaBebasBerselancar from "@/assets/logo client/event/pesta bebas berselancar.png";
-import logoPestaPerra from "@/assets/logo client/event/Pesta Perra.png";
-import logoScooterPrix from "@/assets/logo client/event/scooter-prix.png";
+import logoIndustryNight from "@/assets/logo client/event/Industry_Night.png";
+import logoKristaInterfood from "@/assets/logo client/event/KRISTA_InterFOOD.png";
+import logoMusicverse from "@/assets/logo client/event/Musicverse.png";
+import logoPestaBebasBerselancar from "@/assets/logo client/event/pesta_bebas_berselancar.png";
+import logoPestaPerra from "@/assets/logo client/event/Pesta_Perra.png";
+import logoScooterPrix from "@/assets/logo client/event/scooter_prix.png";
+import logoTspco from "@/assets/logo client/event/logo_tspco_white.png";
 import logoWhiskylive from "@/assets/logo client/event/Whiskylive.png";
-import logoWorldOfCoffee from "@/assets/logo client/event/World of coffee.png";
+import logoWorldOfCoffee from "@/assets/logo client/event/World_of_coffee.png";
 
 // F&B Distributor (folder: importir)
-import logoBrownForman from "@/assets/logo client/importir/Brown Forman.png";
-import logoNanoLogistic from "@/assets/logo client/importir/Nano Logistic.png";
+import logoBrownForman from "@/assets/logo client/importir/Brown_Forman.png";
+import logoNanoLogistic from "@/assets/logo client/importir/Nano_Logistic.png";
 import logoNkg from "@/assets/logo client/importir/NKG.png";
 import logoSas from "@/assets/logo client/importir/SAS.png";
 
@@ -44,26 +48,26 @@ import logoCommScope from "@/assets/logo client/mice/CommScope.png";
 import logoGekrafs from "@/assets/logo client/mice/GEKRAFS.png";
 import logoLintasarta from "@/assets/logo client/mice/Lintasarta.png";
 import logoMostrans from "@/assets/logo client/mice/Mostrans.png";
-import logoPsbAcademy from "@/assets/logo client/mice/PSB Academy.png";
-import logoRsudPasarMinggu from "@/assets/logo client/mice/RSUD pasar minggu.png";
+import logoPsbAcademy from "@/assets/logo client/mice/PSB_Academy.png";
+import logoRsudPasarMinggu from "@/assets/logo client/mice/RSUD_pasar_minggu.png";
 import logoTanla from "@/assets/logo client/mice/Tanla.png";
-import logoUmbra from "@/assets/logo client/mice/UMBRA-logobig.png";
+import logoUmbra from "@/assets/logo client/mice/UMBRA_logobig.png";
 
 // Food & Beverage (folder: outlet)
 import logoBasque from "@/assets/logo client/outlet/Basque.png";
-import logoBistroBaron from "@/assets/logo client/outlet/Bistro Baron.png";
+import logoBistroBaron from "@/assets/logo client/outlet/Bistro_Baron.png";
 import logoBroadway from "@/assets/logo client/outlet/Broadway.png";
 import logoCasalena from "@/assets/logo client/outlet/Casalena.png";
 import logoContra from "@/assets/logo client/outlet/Contra.png";
-import logoDashedBrown from "@/assets/logo client/outlet/Dashed & Brown.png";
+import logoDashedBrown from "@/assets/logo client/outlet/Dashed_Brown.png";
 import logoFlowey from "@/assets/logo client/outlet/Flowey.png";
-import logoMrJames from "@/assets/logo client/outlet/Mr. James.png";
-import logoParisBistro from "@/assets/logo client/outlet/Paris Bistro.png";
+import logoMrJames from "@/assets/logo client/outlet/Mr_James.png";
+import logoParisBistro from "@/assets/logo client/outlet/Paris_Bistro.png";
 import logoPuero from "@/assets/logo client/outlet/Puero.png";
-import logoConciergeBar from "@/assets/logo client/outlet/The Concierge Bar.png";
+import logoConciergeBar from "@/assets/logo client/outlet/The_Concierge_Bar.png";
 
 // School
-import logoLeCordonBleu from "@/assets/logo client/school/Le Cordon Bleu.png";
+import logoLeCordonBleu from "@/assets/logo client/school/Le_Cordon_Bleu.png";
 
 export type ClientLogoCategory =
   | "All"
@@ -96,7 +100,9 @@ export const CLIENT_LOGO_CATEGORIES: ClientLogoCategory[] = [
 
 export const CLIENT_BRAND_LOGOS: ClientBrandLogo[] = [
   // Brand
+  { id: "brand-cheongsam-indonesia", name: "Cheongsam Indonesia", category: "Brand", image: logoCheongsamIndonesia, invertDark: true },
   { id: "brand-realme", name: "realme", category: "Brand", image: logoRealme },
+  { id: "brand-ronali-liu", name: "Ronali Liu", category: "Brand", image: logoRonaliLiu, invertDark: true },
   { id: "brand-tiffany", name: "Tiffany & Co.", category: "Brand", image: logoTiffany },
 
   // Spirits & Cigars
@@ -122,9 +128,11 @@ export const CLIENT_BRAND_LOGOS: ClientBrandLogo[] = [
   { id: "event-idetimur", name: "Idetimur", category: "Event", image: logoIdetimur },
   { id: "event-industry-night", name: "Industry Night", category: "Event", image: logoIndustryNight },
   { id: "event-krista-interfood", name: "KRISTA InterFOOD", category: "Event", image: logoKristaInterfood },
+  { id: "event-musicverse", name: "Musicverse", category: "Event", image: logoMusicverse },
   { id: "event-pesta-bebas-berselancar", name: "Pesta Bebas Berselancar", category: "Event", image: logoPestaBebasBerselancar },
   { id: "event-pesta-perra", name: "Pesta Perra", category: "Event", image: logoPestaPerra },
   { id: "event-scooter-prix", name: "Scooter Prix", category: "Event", image: logoScooterPrix },
+  { id: "event-the-sounds-project-co", name: "The Sounds Project & Co.", category: "Event", image: logoTspco },
   { id: "event-whiskylive", name: "Whisky Live", category: "Event", image: logoWhiskylive },
   { id: "event-world-of-coffee", name: "World of Coffee", category: "Event", image: logoWorldOfCoffee },
 

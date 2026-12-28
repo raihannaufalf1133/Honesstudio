@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Instagram, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Instagram, Mail, MapPin, Phone, Send } from "lucide-react";
 import logoPutih from "@/assets/logo/logoputih.png";
 
 const INQUIRY_SERVICES = [
@@ -12,6 +12,11 @@ const INQUIRY_SERVICES = [
   "Event Documentation",
   "Social Media Content",
   "Full Campaign Production",
+  "Architecture",
+  "Wedding / Prewedding",
+  "VFX",
+  "3D Motion",
+  "Personal",
 ];
 
 export default function ContactFooter() {
@@ -20,6 +25,7 @@ export default function ContactFooter() {
   ]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [brand, setBrand] = useState("");
   const [brief, setBrief] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -34,7 +40,7 @@ export default function ContactFooter() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    if (!name.trim() || !email.trim() || !phone.trim()) return;
     setSubmitted(true);
   };
 
@@ -76,7 +82,7 @@ export default function ContactFooter() {
             {/* Studio Contact Details */}
             <div className="mt-10 space-y-4 border-t-2 border-pine-300/15 pt-8">
               <a
-                href="mailto:hello@honesstudio.com"
+                href="mailto:admin@honesstudio.com"
                 className="group flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
@@ -87,7 +93,24 @@ export default function ContactFooter() {
                     New Projects &amp; Bookings
                   </p>
                   <p className="font-inter-var text-sm font-medium">
-                    hello@honesstudio.com
+                    admin@honesstudio.com
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="tel:+628138880906"
+                className="group flex items-center gap-3.5 text-pine-100 transition-colors hover:text-warm-ivory"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
+                  <Phone className="h-4 w-4 text-pine-300" />
+                </span>
+                <div>
+                  <p className="font-inter-italic text-xs text-pine-300">
+                    Phone / WhatsApp
+                  </p>
+                  <p className="font-inter-var text-sm font-medium">
+                    +62 813 888 0906
                   </p>
                 </div>
               </a>
@@ -101,7 +124,7 @@ export default function ContactFooter() {
                     Studio Base
                   </p>
                   <p className="font-inter-var text-sm font-medium">
-                    Jakarta, Indonesia · Available Worldwide
+                    Jakarta, Indonesia
                   </p>
                 </div>
               </div>
@@ -156,8 +179,9 @@ export default function ContactFooter() {
                         ? selectedServices.join(", ")
                         : "Visual Production"}
                     </span>
-                    . Our team will reply to{" "}
-                    <span className="text-pine-50">{email}</span> within one
+                    . Our team will reach out via{" "}
+                    <span className="text-pine-50">{email}</span> or{" "}
+                    <span className="text-pine-50">{phone}</span> within one
                     business day.
                   </p>
                   <button
@@ -166,6 +190,7 @@ export default function ContactFooter() {
                       setSubmitted(false);
                       setName("");
                       setEmail("");
+                      setPhone("");
                       setBrand("");
                       setBrief("");
                     }}
@@ -238,21 +263,40 @@ export default function ContactFooter() {
                     </div>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-brand"
-                      className="block font-inter-italic text-xs text-pine-200"
-                    >
-                      Brand / Organization
-                    </label>
-                    <input
-                      id="contact-brand"
-                      type="text"
-                      value={brand}
-                      onChange={(e) => setBrand(e.target.value)}
-                      placeholder="Your brand or company name"
-                      className="mt-2 w-full rounded-2xl border border-pine-300/20 bg-pine-950/75 px-4 py-3.5 font-inter-var text-sm text-pine-25 placeholder:text-pine-400 focus:border-pine-300 focus:outline-none"
-                    />
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block font-inter-italic text-xs text-pine-200"
+                      >
+                        Phone Number *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="e.g. +62 812 3456 7890"
+                        className="mt-2 w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-brand"
+                        className="block font-inter-italic text-xs text-pine-200"
+                      >
+                        Brand / Organization
+                      </label>
+                      <input
+                        id="contact-brand"
+                        type="text"
+                        value={brand}
+                        onChange={(e) => setBrand(e.target.value)}
+                        placeholder="Your brand or company name"
+                        className="mt-2 w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
+                      />
+                    </div>
                   </div>
 
                   <div>

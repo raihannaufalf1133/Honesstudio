@@ -3,7 +3,21 @@ export type ServiceCategory =
   | "Photography"
   | "Videography"
   | "Event Documentation"
-  | "Social Media";
+  | "Social Media"
+  | "VFX & Motion"
+  | "Personal";
+
+export interface ServiceDeliverableSample {
+  type: "image" | "video";
+  src: string;
+  poster?: string;
+  label: string;
+}
+
+export interface ServiceDeliverable {
+  title: string;
+  samples: ServiceDeliverableSample[];
+}
 
 export interface ServiceItem {
   id: string;
@@ -12,7 +26,7 @@ export interface ServiceItem {
   scriptAccent: string;
   tagline: string;
   description: string;
-  deliverables: string[];
+  deliverables: ServiceDeliverable[];
   image: string;
   aspectNote: string;
 }
@@ -71,10 +85,46 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     description:
       "From product still-life and brand campaigns to lookbooks and venue shoots, we focus on clean lighting, composition, and detail so every frame represents your brand clearly.",
     deliverables: [
-      "Brand & Campaign Stills",
-      "Product & Tabletop Direction",
-      "Editorial & Lookbook Shoots",
-      "High-End Retouching & Color",
+      {
+        title: "Brand & Campaign Stills",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/7_Stills/1.jpg",
+            label: "Montebelo Brasil · Courtside Campaign",
+          },
+        ],
+      },
+      {
+        title: "Product & Tabletop Direction",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/7_Stills/2.jpg",
+            label: "Montebelo Brasil · Lifestyle Product Shot",
+          },
+        ],
+      },
+      {
+        title: "Editorial & Lookbook Shoots",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/7_Stills/3.jpg",
+            label: "Montebelo Brasil · Retail Editorial",
+          },
+        ],
+      },
+      {
+        title: "High-End Retouching & Color",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/7_Stills/4.jpg",
+            label: "Montebelo Brasil · Poolside Color & Finish",
+          },
+        ],
+      },
     ],
     image: "/images/service-photography.jpg",
     aspectNote: "Medium Format · Studio & Location",
@@ -88,10 +138,62 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     description:
       "We direct, film, and edit brand films, commercials, and campaign videos. Every shoot is planned around pacing, lighting, and sound so the final cut holds attention from start to finish.",
     deliverables: [
-      "Brand & Campaign Films",
-      "Commercial Production",
-      "Documentary & Founder Stories",
-      "Cinema Color Grading & Sound",
+      {
+        title: "Brand & Campaign Films",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/8_Motion/1_1.mp4",
+            poster: "/porto/8_Motion/1_1_poster.jpg",
+            label: "Brand Campaign · Golf Apparel Film",
+          },
+          {
+            type: "video",
+            src: "/porto/8_Motion/1_2.mp4",
+            poster: "/porto/8_Motion/1_2_poster.jpg",
+            label: "Brand Campaign · Performance Sport Film",
+          },
+        ],
+      },
+      {
+        title: "Commercial Production",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/8_Motion/2.mp4",
+            poster: "/porto/8_Motion/2_poster.jpg",
+            label: "Commercial Production · Studio Lookbook Film",
+          },
+        ],
+      },
+      {
+        title: "Documentary & Founder Stories",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/8_Motion/3.mp4",
+            poster: "/porto/8_Motion/3_poster.jpg",
+            label: "Documentary Story · Razaq at Puero Jakarta",
+          },
+          {
+            type: "video",
+            src: "/porto/8_Motion/3_2.mp4",
+            poster: "/porto/8_Motion/3_2_poster.jpg",
+            label: "Makers & Minds · Meet the Bartender",
+          },
+        ],
+      },
+      {
+        title: "Cinema Color Grading & Sound",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/8_Motion/4.mp4",
+            poster: "/porto/8_Motion/4_poster.jpg",
+            label: "Cinema Grade & Sound · Bar Atmosphere Film",
+          },
+        ],
+      },
     ],
     image: "/images/service-videography.jpg",
     aspectNote: "4K/6K Cinema · Anamorphic Optics",
@@ -105,10 +207,70 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     description:
       "We cover product launches, brand activations, exhibitions, and corporate events with coordinated photo and video crews, delivering clean press selects and recap edits on tight timelines.",
     deliverables: [
-      "Full Photo & Film Coverage",
-      "Same-Day Highlight Edits",
-      "Aftermovies & Recap Reels",
-      "VIP & Press-Ready Galleries",
+      {
+        title: "Full Photo & Film Coverage",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/9_Presence/1.mp4",
+            poster: "/porto/9_Presence/1_poster.jpg",
+            label: "JT Royale",
+          },
+          {
+            type: "image",
+            src: "/porto/9_Presence/1.jpg",
+            label: "JT Royale",
+          },
+        ],
+      },
+      {
+        title: "Same-Day Highlight Edits",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/9_Presence/2.mp4",
+            poster: "/porto/9_Presence/2_poster.jpg",
+            label: "SAS",
+          },
+          {
+            type: "image",
+            src: "/porto/9_Presence/2.jpg",
+            label: "SAS",
+          },
+        ],
+      },
+      {
+        title: "Aftermovies & Recap Reels",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/9_Presence/3_1.mp4",
+            poster: "/porto/9_Presence/3_1_poster.jpg",
+            label: "The Sounds Project · Ramadhan Last Minute Session",
+          },
+          {
+            type: "video",
+            src: "/porto/9_Presence/3_2.mp4",
+            poster: "/porto/9_Presence/3_2_poster.jpg",
+            label: "The Sounds Project · Ramadhan Last Minute Session",
+          },
+        ],
+      },
+      {
+        title: "VIP & Press-Ready Galleries",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/9_Presence/4_1.jpg",
+            label: "Perumahan Laddaland Gala Premiere",
+          },
+          {
+            type: "image",
+            src: "/porto/9_Presence/4_2.jpg",
+            label: "Perumahan Laddaland Gala Premiere",
+          },
+        ],
+      },
     ],
     image: "/images/service-event.jpg",
     aspectNote: "Multi-Cam · Rapid Turnaround",
@@ -122,10 +284,77 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     description:
       "Built for brands that post regularly and want every grid and reel to look intentional. We plan, shoot, and cut short-form videos, stills, and campaign series ready for each platform.",
     deliverables: [
-      "Short-Form Reels & TikTok",
-      "Monthly Content Retainers",
-      "Art-Directed Visual Grids",
-      "Platform-Native Cutdowns",
+      {
+        title: "Short-Form Reels & TikTok",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/10_Resonance/1_1.mp4",
+            poster: "/porto/10_Resonance/1_1_poster.jpg",
+            label: "Diantara Sore",
+          },
+          {
+            type: "video",
+            src: "/porto/10_Resonance/1_2.mp4",
+            poster: "/porto/10_Resonance/1_2_poster.jpg",
+            label: "Diantara Sore",
+          },
+        ],
+      },
+      {
+        title: "Monthly Content Retainers",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/10_Resonance/2_1.mp4",
+            poster: "/porto/10_Resonance/2_1_poster.jpg",
+            label: "Behind The Kitchen · Monthly Retainer Reel",
+          },
+          {
+            type: "video",
+            src: "/porto/10_Resonance/2_2.mp4",
+            poster: "/porto/10_Resonance/2_2_poster.jpg",
+            label: "Culinary Highlights · Monthly Retainer Reel",
+          },
+        ],
+      },
+      {
+        title: "Art-Directed Visual Grids",
+        samples: [
+          {
+            type: "image",
+            src: "/porto/10_Resonance/3_1.jpg",
+            label: "Diantara Sore · Pre-Opening Visual Grid",
+          },
+          {
+            type: "image",
+            src: "/porto/10_Resonance/3_2.jpg",
+            label: "BRÖD Bakehouse & Patisserie · Visual Grid",
+          },
+          {
+            type: "image",
+            src: "/porto/10_Resonance/3_3.jpg",
+            label: "Bistro Baron · Iftar Campaign Grid",
+          },
+        ],
+      },
+      {
+        title: "Platform-Native Cutdowns",
+        samples: [
+          {
+            type: "video",
+            src: "/porto/10_Resonance/4.mp4",
+            poster: "/porto/10_Resonance/4_poster.jpg",
+            label: "BRÖD Bakehouse & Patisserie · Bakery Cutdown",
+          },
+          {
+            type: "video",
+            src: "/porto/10_Resonance/4_2.mp4",
+            poster: "/porto/10_Resonance/4_2_poster.jpg",
+            label: "Signature Cocktail · Platform Cutdown",
+          },
+        ],
+      },
     ],
     image: "/images/service-social.jpg",
     aspectNote: "Vertical & Square · Story-First",
@@ -142,7 +371,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Event Documentation",
     year: "2026",
     location: "Modernhaus, Jakarta",
-    image: "/porto/1__MoninxParagon/IMG_3616.jpg",
+    image: "/porto/1__MoninxParagon/cover.jpg",
     media: [
       {
         type: "video",
@@ -216,7 +445,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     year: "2025",
     location: "Kempinski, Jakarta",
     image:
-      "/porto/2_Le_Cordon_Bleu__Alumni_Gathering_130_years_anniversary/IMG_5459.jpg",
+      "/porto/2_Le_Cordon_Bleu__Alumni_Gathering_130_years_anniversary/cover.jpg",
     media: [
       {
         type: "video",
@@ -300,7 +529,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Event Documentation",
     year: "2025",
     location: "JICC, Jakarta",
-    image: "/porto/3_NKG_at_World_Of_Coffee/hns_6.jpg",
+    image: "/porto/3_NKG_at_World_Of_Coffee/cover.jpg",
     media: [
       {
         type: "video",
@@ -413,7 +642,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Event Documentation",
     year: "2026",
     location: "Park Hyatt, Jakarta",
-    image: "/porto/4_Whiskylive_Jakarta/jwl_1.jpg",
+    image: "/porto/4_Whiskylive_Jakarta/cover.jpg",
     media: [
       {
         type: "video",
@@ -526,7 +755,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Social Media",
     year: "2026",
     location: "Jakarta",
-    image: "/porto/5_Casalena/Casalena_compile_poster.jpg",
+    image: "/porto/5_Casalena/cover.jpg",
     media: [
       {
         type: "video",
@@ -572,12 +801,12 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Social Media",
     year: "2026",
     location: "Plaza Indonesia, Jakarta",
-    image: "/porto/6_Bistro_Baron/IMG_4925.jpg",
+    image: "/porto/6_Bistro_Baron/cover.jpg",
     media: [
       {
         type: "video",
         src: "/porto/6_Bistro_Baron/Bistro_Baron_lunar.mp4",
-        poster: "/porto/6_Bistro_Baron/IMG_4925.jpg",
+        poster: "/porto/6_Bistro_Baron/NEW_MENU.jpg",
         alt: "Bistro Baron Lunar New Year campaign reel",
       },
       {
@@ -740,7 +969,7 @@ export const STUDIO_TESTIMONIALS: ClientTestimonial[] = [
 ];
 
 export const STUDIO_METRICS = [
-  { value: 140, suffix: "+", label: "Visual Productions", note: "Completed across Indonesia & SEA" },
+  { value: 300, suffix: "+", label: "Visual Productions", note: "Completed across Indonesia & SEA" },
   { value: 48, suffix: "+", label: "Brand Partners", note: "Hospitality, F&B, events & lifestyle" },
   { value: 4, suffix: "", label: "Core Disciplines", note: "Photo, video, events & social" },
   { value: 100, suffix: "%", label: "Custom Briefs", note: "Pre-production to final edit" },
@@ -914,6 +1143,46 @@ export const SHOWCASE_CLIENT_WORKS: PortfolioWork[] = [
     scriptWord: "tema project isi disini",
     client: "nama klien isi disini",
     category: "Videography",
+    displayCategory: "kategori isi disini",
+    year: "tahun isi disini",
+    location: "lokasi isi disini",
+    image: "/images/project-placeholder.svg",
+    summary: "deskripsi project isi disini",
+    scope: [
+      "scope 1 isi disini",
+      "scope 2 isi disini",
+      "scope 3 isi disini",
+      "scope 4 isi disini",
+    ],
+    metrics: "output project isi disini",
+  },
+  {
+    id: "client-vfx-motion",
+    index: "10",
+    title: "nama project isi disini",
+    scriptWord: "tema project isi disini",
+    client: "nama klien isi disini",
+    category: "VFX & Motion",
+    displayCategory: "kategori isi disini",
+    year: "tahun isi disini",
+    location: "lokasi isi disini",
+    image: "/images/project-placeholder.svg",
+    summary: "deskripsi project isi disini",
+    scope: [
+      "scope 1 isi disini",
+      "scope 2 isi disini",
+      "scope 3 isi disini",
+      "scope 4 isi disini",
+    ],
+    metrics: "output project isi disini",
+  },
+  {
+    id: "client-personal",
+    index: "11",
+    title: "nama project isi disini",
+    scriptWord: "tema project isi disini",
+    client: "nama klien isi disini",
+    category: "Personal",
     displayCategory: "kategori isi disini",
     year: "tahun isi disini",
     location: "lokasi isi disini",

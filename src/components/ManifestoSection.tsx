@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PORTFOLIO_WORKS, PortfolioWork } from "@/data/studioData";
+import MediaWatermark from "@/components/MediaWatermark";
 
 const SPECIALIZATIONS = [
   "Event Production",
@@ -148,12 +149,17 @@ export default function ManifestoSection({
                   className="group relative flex w-[430px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-white/[0.03] transition-all duration-500 hover:border-pine-400/50 hover:bg-white/[0.06] xl:w-[500px]"
                 >
                   {/* Original Full-Size Visual Frame */}
-                  <div className="relative aspect-[16/9] overflow-hidden bg-black">
+                  <div
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="relative aspect-[16/9] overflow-hidden bg-black select-none"
+                  >
                     <img
                       src={work.image}
                       alt={work.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      draggable={false}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out select-none group-hover:scale-105"
                     />
+                    <MediaWatermark src={work.image} compact />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
                     {/* Top Meta Badges */}
@@ -284,12 +290,17 @@ export default function ManifestoSection({
               }}
               className="w-[84vw] max-w-[380px] shrink-0 snap-center cursor-pointer overflow-hidden rounded-3xl border border-white/12 bg-white/[0.03]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                className="relative aspect-[16/10] overflow-hidden select-none"
+              >
                 <img
                   src={work.image}
                   alt={work.title}
-                  className="h-full w-full object-cover"
+                  draggable={false}
+                  className="h-full w-full object-cover select-none"
                 />
+                <MediaWatermark src={work.image} compact />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <span className="absolute top-3 left-3 rounded-full bg-pine-950/65 px-3 py-1 font-inter-var text-[10px] tracking-[0.16em] text-pine-100 uppercase backdrop-blur-md">
                   {work.category}

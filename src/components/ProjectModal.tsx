@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { PortfolioMediaItem, PortfolioWork } from "@/data/studioData";
+import MediaWatermark from "@/components/MediaWatermark";
 
 interface ProjectModalProps {
   work: PortfolioWork | null;
@@ -154,7 +155,8 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
 
             {/* Media Viewport (Video-First Carousel or Single Cover) */}
             <div
-              className={`relative w-full overflow-hidden transition-[height] duration-300 ease-out ${
+              onContextMenu={(e) => e.preventDefault()}
+              className={`relative w-full overflow-hidden transition-[height] duration-300 ease-out select-none ${
                 hasCarousel
                   ? slideOrientation === "portrait"
                     ? "h-[min(64vh,480px)] bg-black/40 sm:h-[460px] lg:h-[520px]"
@@ -243,6 +245,9 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                       src={activeSlide.src}
                       poster={activeSlide.poster}
                       controls
+                      controlsList="nodownload noplaybackrate"
+                      disablePictureInPicture
+                      onContextMenu={(e) => e.preventDefault()}
                       autoPlay
                       muted
                       loop
@@ -287,6 +292,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                       }}
                       className="max-h-full max-w-full object-contain shadow-[0_12px_48px_rgba(0,0,0,0.65)]"
                     />
+                    <MediaWatermark src={activeSlide.src} />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -326,6 +332,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                           : "h-full w-full object-cover select-none"
                       }
                     />
+                    <MediaWatermark src={activeSlide.src} />
                     {!hasCarousel && (
                       <>
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b0a] via-black/25 to-transparent" />
@@ -343,7 +350,10 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
 
             {/* Interactive Thumbnail Slider Strip (Video + Photos) with Flanking Arrows */}
             {hasCarousel && (
-              <div className="overflow-hidden border-b-2 border-white/10 bg-black/60 px-3 py-3.5 sm:px-5">
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                className="overflow-hidden border-b-2 border-white/10 bg-black/60 px-3 py-3.5 sm:px-5"
+              >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <button
                     type="button"

@@ -15,6 +15,7 @@ import {
   SHOWCASE_CLIENT_WORKS,
   ServiceCategory,
 } from "@/data/studioData";
+import MediaWatermark from "@/components/MediaWatermark";
 
 const CATEGORIES: ServiceCategory[] = [
   "All",
@@ -22,6 +23,8 @@ const CATEGORIES: ServiceCategory[] = [
   "Photography",
   "Videography",
   "Social Media",
+  "VFX & Motion",
+  "Personal",
 ];
 
 interface CarouselShowcaseProps {
@@ -161,6 +164,7 @@ export default function CarouselShowcase({
                 {/* Clean Image Frame (Category Badge and Script Word) */}
                 <div
                   onClick={() => onSelectWork(activeWork)}
+                  onContextMenu={(e) => e.preventDefault()}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -169,7 +173,7 @@ export default function CarouselShowcase({
                       onSelectWork(activeWork);
                     }
                   }}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-black"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-black select-none"
                 >
                   <img
                     src={activeWork.image}
@@ -177,6 +181,7 @@ export default function CarouselShowcase({
                     draggable={false}
                     className="h-full w-full object-cover select-none"
                   />
+                  <MediaWatermark src={activeWork.image} compact />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
@@ -370,13 +375,17 @@ export default function CarouselShowcase({
                       : "cursor-pointer border-white/12"
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="relative aspect-[16/10] w-full overflow-hidden select-none"
+                  >
                     <img
                       src={work.image}
                       alt={work.title}
                       draggable={false}
                       className="h-full w-full object-cover select-none"
                     />
+                    <MediaWatermark src={work.image} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/30 to-black/15" />
 
                     {/* Top Bar inside Slide */}

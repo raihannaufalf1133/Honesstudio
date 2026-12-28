@@ -313,14 +313,15 @@ export default function ClientsSection() {
 
   const isAllMode = selectedCategory === "All";
 
-  // Shuffled order for "All" (SSR-safe deterministic seed, re-shuffled on client mount)
+  // Shuffled order for "All" (SSR-safe deterministic seed, re-shuffled whenever brand list updates)
+  const logoIdsKey = CLIENT_BRAND_LOGOS.map((item) => item.id).join("|");
   const [shuffledAllLogos, setShuffledAllLogos] = useState<ClientBrandLogo[]>(
     () => seededShuffle(CLIENT_BRAND_LOGOS)
   );
 
   useEffect(() => {
     setShuffledAllLogos(randomShuffle(CLIENT_BRAND_LOGOS));
-  }, []);
+  }, [logoIdsKey]);
 
   // Specific categories sorted strictly A-Z by brand name
   const filteredLogos = useMemo(() => {
