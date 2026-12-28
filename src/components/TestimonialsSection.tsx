@@ -96,8 +96,8 @@ export default function TestimonialsSection() {
                 Partnerships built on honest collaboration.
               </h2>
               <p className="mt-4 max-w-md font-inter-var text-sm leading-relaxed text-white/65 sm:text-base">
-                Real reflections from brands and partners who trusted
-                Honesstudio to bring their visual stories to life.
+                A few notes from the brands and teams we have worked with across
+                shoots, campaigns, and live events.
               </p>
             </div>
 

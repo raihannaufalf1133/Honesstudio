@@ -43,8 +43,8 @@ export default function ServicesSection() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl font-inter-var text-sm leading-relaxed text-white/70 sm:text-base">
-            Flexible creative production tailored to each client—combining
-            editorial artistry with purposeful digital distribution.
+            Hands-on visual production shaped around your brief, from early
+            concept planning to final delivery.
           </p>
         </div>
 

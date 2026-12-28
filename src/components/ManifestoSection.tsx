@@ -90,7 +90,7 @@ export default function ManifestoSection({
                 </span>
               </div>
               <span className="font-inter-italic text-xs text-white/55 sm:text-sm">
-                Jakarta-Based Visual &amp; Media Production House
+                Jakarta Production House
               </span>
             </div>
           </div>
@@ -103,12 +103,11 @@ export default function ManifestoSection({
 
             <p className="mx-auto mt-3.5 max-w-4xl font-inter-var text-base leading-[1.68] font-normal text-white/75 sm:text-lg">
               <strong className="font-semibold text-white">Honesstudio</strong>{" "}
-              is a Jakarta-based broadcasting and visual media production house
-              dedicated to crafting cinema-grade videography and refined
-              photography. We partner with event production teams, creative
-              brand campaigns, digital agencies, hospitality venues, private
-              celebrations, and commercial studios—delivering bespoke visual
-              work built to surpass expectations and leave a lasting impression.
+              is a Jakarta-based creative agency and visual production house
+              specializing in photography and videography. We work with event
+              organizers, brands, digital agencies, hospitality venues, private
+              celebrations, and studios to produce sharp, thoughtful visuals
+              built around each brief.
             </p>
 
             {/* Original Full-Size Specialization Pills */}
@@ -180,7 +179,7 @@ export default function ManifestoSection({
                     <div>
                       <div className="flex items-baseline justify-between gap-4">
                         <span className="font-inter-italic text-xs text-pine-300">
-                          {work.index} — {work.client}
+                          {work.index} · {work.client}
                         </span>
                         <span className="font-inter-var text-[11px] text-pine-300/80">
                           {work.location}
@@ -239,7 +238,7 @@ export default function ManifestoSection({
               </span>
             </div>
             <span className="font-inter-italic text-xs text-white/55">
-              Jakarta-Based Visual &amp; Media Production House
+              Jakarta Production House
             </span>
           </div>
 
@@ -250,12 +249,11 @@ export default function ManifestoSection({
 
             <p className="mx-auto mt-6 max-w-3xl font-inter-var text-base leading-[1.85] font-normal text-white/75 sm:text-lg">
               <strong className="font-semibold text-white">Honesstudio</strong>{" "}
-              is a Jakarta-based broadcasting and visual media production house
-              dedicated to crafting cinema-grade videography and refined
-              photography. We partner with event production teams, creative
-              brand campaigns, digital agencies, hospitality venues, private
-              celebrations, and commercial studios—delivering bespoke visual
-              work built to surpass expectations and leave a lasting impression.
+              is a Jakarta-based creative agency and visual production house
+              specializing in photography and videography. We work with event
+              organizers, brands, digital agencies, hospitality venues, private
+              celebrations, and studios to produce sharp, thoughtful visuals
+              built around each brief.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
@@ -302,7 +300,7 @@ export default function ManifestoSection({
               </div>
               <div className="p-5">
                 <p className="font-inter-italic text-xs text-pine-300">
-                  {work.index} — {work.client}
+                  {work.index} · {work.client}
                 </p>
                 <h3 className="mt-1.5 font-inter-var text-lg font-bold text-white uppercase">
                   {work.title}

@@ -40,7 +40,7 @@ export default function HeroSection() {
           />
           <img
             src={landingPagePortrait.src}
-            alt="Honesstudio — We're Here Redefining Creativity Every Step Every Pixel"
+            alt="Honesstudio: We're Here Redefining Creativity Every Step Every Pixel"
             className="h-full w-full object-contain object-center select-none md:object-cover"
           />
         </picture>

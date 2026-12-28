@@ -158,7 +158,7 @@ export default function CarouselShowcase({
                 transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col"
               >
-                {/* Clean Image Frame (Only Category Badge + Script Word — Zero Overlap) */}
+                {/* Clean Image Frame (Category Badge and Script Word) */}
                 <div
                   onClick={() => onSelectWork(activeWork)}
                   role="button"

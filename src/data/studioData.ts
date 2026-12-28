@@ -59,9 +59,9 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     number: "01",
     title: "Photography",
     scriptAccent: "Stillness",
-    tagline: "Editorial precision crafted to elevate brand identity.",
+    tagline: "Sharp imagery built around your product, people, and space.",
     description:
-      "From sculptural product still-life and architectural campaigns to refined fashion lookbooks, we craft light-driven imagery that commands attention and endures beyond seasonal trends.",
+      "From product still-life and brand campaigns to lookbooks and venue shoots, we focus on clean lighting, composition, and detail so every frame represents your brand clearly.",
     deliverables: [
       "Brand & Campaign Stills",
       "Product & Tabletop Direction",
@@ -76,9 +76,9 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     number: "02",
     title: "Videography",
     scriptAccent: "Motion",
-    tagline: "Cinematic storytelling designed to move audiences.",
+    tagline: "Commercial films and visual stories shot with clear direction.",
     description:
-      "We direct, shoot, and grade compelling brand films, commercial narratives, and atmospheric campaign visuals—translating your brand's voice into rhythmic, cinema-grade motion.",
+      "We direct, film, and edit brand films, commercials, and campaign videos. Every shoot is planned around pacing, lighting, and sound so the final cut holds attention from start to finish.",
     deliverables: [
       "Brand & Campaign Films",
       "Commercial Production",
@@ -93,9 +93,9 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     number: "03",
     title: "Event Documentation",
     scriptAccent: "Presence",
-    tagline: "Capturing fleeting atmosphere with editorial grace.",
+    tagline: "Photo and film coverage for live events, launches, and nights out.",
     description:
-      "Product launches, private exhibitions, cultural showcases, and corporate summits—documented seamlessly through synchronized photo and film crews with rapid highlight delivery.",
+      "We cover product launches, brand activations, exhibitions, and corporate events with coordinated photo and video crews, delivering clean press selects and recap edits on tight timelines.",
     deliverables: [
       "Full Photo & Film Coverage",
       "Same-Day Highlight Edits",
@@ -110,9 +110,9 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     number: "04",
     title: "Social Media Content",
     scriptAccent: "Resonance",
-    tagline: "Scroll-stopping digital narratives built for connection.",
+    tagline: "Consistent photo and video content made for modern feeds.",
     description:
-      "Flexible, always-on content production tailored for modern digital feeds. We blend editorial craft with native pacing so every reel, carousel, and story strengthens brand equity.",
+      "Built for brands that post regularly and want every grid and reel to look intentional. We plan, shoot, and cut short-form videos, stills, and campaign series ready for each platform.",
     deliverables: [
       "Short-Form Reels & TikTok",
       "Monthly Content Retainers",
@@ -246,10 +246,10 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: "01",
     title: "Pre-Production",
     scriptWord: "Blueprint",
-    subtitle: "Strategy, Direction & Planning",
+    subtitle: "Concept, Direction & Planning",
     shape: "square",
     description:
-      "Every impactful production begins with thorough planning. From creative concepting, scriptwriting, and visual storyboarding to location scouting, talent casting, and precision scheduling, we collaborate closely with your team to turn ambitious ideas into a clear, actionable blueprint.",
+      "Good shoots start before the cameras come out. We work with your team on concepts, scripts, storyboards, location scouting, casting, and shoot schedules so everyone knows the plan on set.",
     outputs: [
       "Concept & Scriptwriting",
       "Storyboarding",
@@ -261,10 +261,10 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: "02",
     title: "Production",
     scriptWord: "Execution",
-    subtitle: "Cinema Capture & Live Documentation",
+    subtitle: "On-Set Filming & Live Coverage",
     shape: "circle",
     description:
-      "On set and on location, we document live events, brand activations, and commercial narratives with composure and precision. Leveraging cinema-grade cameras, refined lighting design, and crisp audio engineering, we capture authentic visuals and sound at their finest.",
+      "Whether in a studio, at a venue, or during a live event, our crew handles camera work, lighting, and sound with focus and speed to capture the moments that matter.",
     outputs: [
       "Live Event Documentation",
       "Commercial Filming",
@@ -276,10 +276,10 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: "03",
     title: "Post-Production",
     scriptWord: "Refinement",
-    subtitle: "Editorial Polish & Visual Finishing",
+    subtitle: "Editing, Color & Final Delivery",
     shape: "triangle",
     description:
-      "Where captured moments evolve into compelling stories. Through rhythmic editorial cutting, signature color grading, immersive sound design, and refined visual effects, we deliver polished masters tailored to captivate your audience across every platform.",
+      "In the edit suite, raw footage comes together through clean cuts, color grading, sound mixing, and finishing. Everything is exported in the exact formats your team needs to publish.",
     outputs: [
       "Editorial Cutting",
       "Color Grading",
@@ -293,8 +293,8 @@ export const STUDIO_TESTIMONIALS: ClientTestimonial[] = [
   {
     id: "t1",
     quote:
-      "Honesstudio turned a rough product launch brief into a cohesive world of stills, cinema reels, and event coverage. Every frame felt unmistakably true to our brand.",
-    scriptHighlight: "Unmistakably true",
+      "Honesstudio took our product launch brief and handled everything from campaign stills to event coverage without missing a beat. The final visuals felt completely aligned with our brand.",
+    scriptHighlight: "Right on brief",
     author: "Nadia Kusuma",
     role: "Brand Director",
     brand: "Atelier Verdan",
@@ -303,8 +303,8 @@ export const STUDIO_TESTIMONIALS: ClientTestimonial[] = [
   {
     id: "t2",
     quote:
-      "Their flexibility from creative planning to overnight event highlights is rare. We walked out of our exhibition with editorial galleries already ready for press and social.",
-    scriptHighlight: "Effortless precision",
+      "Their crew was easy to work with from planning through event night. We had clean, edited gallery selects ready for press and social media the very next morning.",
+    scriptHighlight: "Fast and reliable",
     author: "Dimas Pratama",
     role: "Head of Marketing",
     brand: "Lumina Living",
@@ -313,8 +313,8 @@ export const STUDIO_TESTIMONIALS: ClientTestimonial[] = [
   {
     id: "t3",
     quote:
-      "Working with Honesstudio elevated our entire social media presence. They do not just shoot content—they design visual stories that genuinely connect with our audience.",
-    scriptHighlight: "Visual stories",
+      "Since working with Honesstudio, our social channels finally look cohesive. They understand our pace and deliver fresh reels and photography we can publish right away.",
+    scriptHighlight: "Consistent quality",
     author: "Clara Wijaya",
     role: "Co-Founder",
     brand: "Terra Specialty Coffee",
@@ -323,10 +323,10 @@ export const STUDIO_TESTIMONIALS: ClientTestimonial[] = [
 ];
 
 export const STUDIO_METRICS = [
-  { value: 140, suffix: "+", label: "Visual Productions", note: "Delivered across SEA" },
-  { value: 48, suffix: "+", label: "Brand Partners", note: "Hospitality, fashion & lifestyle" },
-  { value: 4, suffix: "", label: "Core Disciplines", note: "Photo, film, event & social" },
-  { value: 100, suffix: "%", label: "Tailored Approach", note: "From concept to post-production" },
+  { value: 140, suffix: "+", label: "Visual Productions", note: "Completed across Indonesia & SEA" },
+  { value: 48, suffix: "+", label: "Brand Partners", note: "Hospitality, F&B, events & lifestyle" },
+  { value: 4, suffix: "", label: "Core Disciplines", note: "Photo, video, events & social" },
+  { value: 100, suffix: "%", label: "Custom Briefs", note: "Pre-production to final edit" },
 ];
 
 export const SHOWCASE_CLIENT_WORKS: PortfolioWork[] = [

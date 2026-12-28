@@ -31,7 +31,7 @@ const pinyonScript = Pinyon_Script({
 export const metadata: Metadata = {
   title: "Honesstudio",
   description:
-    "Honesstudio is an independent creative agency specializing in photography, videography, event documentation, and social media content production.",
+    "Honesstudio is an independent creative agency and production house in Jakarta specializing in photography, videography, event documentation, and social media content.",
   icons: {
     icon: [{ url: logoHitamH.src, type: "image/png" }],
     shortcut: [logoHitamH.src],

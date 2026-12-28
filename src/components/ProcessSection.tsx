@@ -92,9 +92,8 @@ export default function ProcessSection() {
             From pre-production to post-production.
           </h2>
           <p className="mx-auto mt-6 max-w-3xl font-inter-var text-base leading-relaxed text-white/70 sm:text-lg">
-            Seamless end-to-end visual production tailored to bring every
-            client&apos;s vision to life—across conceptual planning, live and
-            commercial capture, and editorial finishing.
+            Clear, structured production from early concept planning to on-set
+            shoots and final editing.
           </p>
         </div>
 

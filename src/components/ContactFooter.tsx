@@ -68,9 +68,9 @@ export default function ContactFooter() {
             </h2>
 
             <p className="mt-6 max-w-md font-inter-var text-sm leading-relaxed text-pine-200/85 sm:text-base">
-              Share your creative goals, timeline, or campaign vision. Our
-              producers will respond with a tailored creative plan and flexible
-              production options.
+              Tell us what you are planning, your target date, and what you need
+              shot. Our team will follow up with a clear production plan and
+              quote.
             </p>
 
             {/* Studio Contact Details */}
@@ -150,13 +150,13 @@ export default function ContactFooter() {
                     Your brief is in good hands, {name}.
                   </h3>
                   <p className="mt-3 max-w-md font-inter-var text-sm leading-relaxed text-pine-200/85">
-                    We&apos;ve noted your interest in{" "}
+                    We have received your note for{" "}
                     <span className="font-inter-italic text-pine-50">
                       {selectedServices.length > 0
                         ? selectedServices.join(", ")
                         : "Visual Production"}
                     </span>
-                    . Our creative team will reach out to{" "}
+                    . Our team will reply to{" "}
                     <span className="text-pine-50">{email}</span> within one
                     business day.
                   </p>
@@ -267,14 +267,14 @@ export default function ContactFooter() {
                       rows={4}
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
-                      placeholder="Tell us about the story you want to create, key deliverables, or target launch date..."
+                      placeholder="Share a quick overview of your project, deliverables, or target shoot date..."
                       className="mt-2 w-full resize-none rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-inter-var text-sm text-white placeholder:text-white/35 focus:border-pine-400 focus:outline-none"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                     <p className="font-inter-italic text-xs text-pine-300">
-                      Flexible creative packages tailored to every brief.
+                      Flexible packages built around your shoot and timeline.
                     </p>
                     <button
                       type="submit"
@@ -306,9 +306,9 @@ export default function ContactFooter() {
                 />
               </a>
               <p className="mt-3 max-w-md font-inter-italic text-xs leading-relaxed text-pine-300">
-                Independent Creative Agency — Visual Production &amp; Digital
+                Independent Creative Agency · Visual Production &amp; Digital
                 Content. Photography, Videography, Event Documentation &amp;
-                Social Media Content Production.
+                Social Media Content.
               </p>
             </div>
 

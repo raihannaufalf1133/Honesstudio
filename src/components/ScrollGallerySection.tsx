@@ -161,7 +161,7 @@ export default function ScrollGallerySection({
                     <div>
                       <div className="flex items-baseline justify-between gap-4">
                         <span className="font-inter-italic text-xs text-pine-300">
-                          {work.index} — {work.client}
+                          {work.index} · {work.client}
                         </span>
                         <span className="font-inter-var text-[11px] text-pine-300/80">
                           {work.location}
@@ -255,7 +255,7 @@ export default function ScrollGallerySection({
               </div>
               <div className="p-5">
                 <p className="font-inter-italic text-xs text-pine-300">
-                  {work.index} — {work.client}
+                  {work.index} · {work.client}
                 </p>
                 <h3 className="mt-1.5 font-inter-var text-lg font-bold text-white uppercase">
                   {work.title}
