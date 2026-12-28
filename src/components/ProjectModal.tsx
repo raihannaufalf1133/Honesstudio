@@ -23,7 +23,12 @@ interface ProjectModalProps {
 export default function ProjectModal({ work, onClose }: ProjectModalProps) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [slideOrientation, setSlideOrientation] = useState<
+    "landscape" | "portrait"
+  >("landscape");
   const ambientVideoRef = useRef<HTMLVideoElement | null>(null);
+  const activeImgRef = useRef<HTMLImageElement | null>(null);
+  const activeVideoRef = useRef<HTMLVideoElement | null>(null);
   const thumbStripRef = useRef<HTMLDivElement | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -41,8 +46,29 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
   useEffect(() => {
     setSlideIdx(0);
     setDirection(1);
+    setSlideOrientation("landscape");
     thumbRefs.current = [];
   }, [work?.id]);
+
+  // Sync orientation immediately if the image/video is already cached in the browser
+  useEffect(() => {
+    if (!work || !activeSlide) return;
+    if (activeSlide.type === "image") {
+      const img = activeImgRef.current;
+      if (img && img.complete && img.naturalWidth > 0) {
+        setSlideOrientation(
+          img.naturalHeight > img.naturalWidth ? "portrait" : "landscape"
+        );
+      }
+    } else if (activeSlide.type === "video") {
+      const vid = activeVideoRef.current;
+      if (vid && vid.videoWidth > 0) {
+        setSlideOrientation(
+          vid.videoHeight > vid.videoWidth ? "portrait" : "landscape"
+        );
+      }
+    }
+  }, [work, activeSlide]);
 
   // Smoothly scroll the thumbnail strip horizontally to keep the active slide centered
   useEffect(() => {
@@ -103,7 +129,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-2 backdrop-blur-md sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={work.title}
@@ -114,23 +140,25 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-white/15 bg-[#080b0a] text-white shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-x-hidden overflow-y-auto rounded-3xl border border-white/15 bg-[#080b0a] text-white shadow-2xl sm:rounded-[2rem]"
           >
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="absolute top-4 right-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-colors hover:border-pine-400 hover:bg-pine-600 sm:top-5 sm:right-5"
+              className="absolute top-3 right-3 z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-colors hover:border-pine-400 hover:bg-pine-600 sm:top-5 sm:right-5 sm:h-10 sm:w-10"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Media Viewport (Video-First Carousel or Single Cover) */}
             <div
-              className={`relative w-full overflow-hidden ${
+              className={`relative w-full overflow-hidden transition-[height] duration-300 ease-out ${
                 hasCarousel
-                  ? "h-[360px] bg-black/40 sm:h-[460px] lg:h-[520px]"
+                  ? slideOrientation === "portrait"
+                    ? "h-[min(64vh,480px)] bg-black/40 sm:h-[460px] lg:h-[520px]"
+                    : "aspect-[3/2] bg-black/40 sm:aspect-auto sm:h-[460px] lg:h-[520px]"
                   : "aspect-[16/9] bg-black"
               }`}
             >
@@ -178,7 +206,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
 
               {/* Top-Left Media Type & Slide Counter Pill */}
               {hasCarousel && (
-                <div className="pointer-events-none absolute top-4 left-4 z-20 flex items-center gap-2 sm:top-5 sm:left-5">
+                <div className="pointer-events-none absolute top-3 left-3 z-20 flex items-center gap-2 sm:top-5 sm:left-5">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-inter-var text-[10px] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md">
                     {activeSlide.type === "video" ? (
                       <>
@@ -208,9 +236,10 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: direction > 0 ? -32 : 32 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10 flex h-full w-full items-center justify-center"
+                    className="absolute inset-0 z-10 flex items-center justify-center"
                   >
                     <video
+                      ref={activeVideoRef}
                       src={activeSlide.src}
                       poster={activeSlide.poster}
                       controls
@@ -218,6 +247,14 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                       muted
                       loop
                       playsInline
+                      onLoadedMetadata={(e) => {
+                        const { videoWidth, videoHeight } = e.currentTarget;
+                        if (videoWidth > 0 && videoHeight > 0) {
+                          setSlideOrientation(
+                            videoHeight > videoWidth ? "portrait" : "landscape"
+                          );
+                        }
+                      }}
                       onPlay={(e) => {
                         const ambient = ambientVideoRef.current;
                         if (!ambient) return;
@@ -262,19 +299,30 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: direction > 0 ? -32 : 32 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className={`relative z-10 flex h-full w-full items-center justify-center ${
+                    className={`absolute inset-0 z-10 flex items-center justify-center ${
                       hasCarousel
                         ? "cursor-grab active:cursor-grabbing"
                         : "bg-black"
                     }`}
                   >
                     <img
+                      ref={activeImgRef}
                       src={activeSlide.src}
                       alt={activeSlide.alt ?? work.title}
                       draggable={false}
+                      onLoad={(e) => {
+                        const { naturalWidth, naturalHeight } = e.currentTarget;
+                        if (naturalWidth > 0 && naturalHeight > 0) {
+                          setSlideOrientation(
+                            naturalHeight > naturalWidth
+                              ? "portrait"
+                              : "landscape"
+                          );
+                        }
+                      }}
                       className={
                         hasCarousel
-                          ? "max-h-full max-w-full object-contain shadow-[0_12px_48px_rgba(0,0,0,0.65)] select-none"
+                          ? "h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] select-none"
                           : "h-full w-full object-cover select-none"
                       }
                     />
@@ -295,20 +343,20 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
 
             {/* Interactive Thumbnail Slider Strip (Video + Photos) with Flanking Arrows */}
             {hasCarousel && (
-              <div className="border-b-2 border-white/10 bg-black/60 px-3 py-3.5 sm:px-5">
-                <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="overflow-hidden border-b-2 border-white/10 bg-black/60 px-3 py-3.5 sm:px-5">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous media"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-all hover:border-pine-400 hover:bg-pine-600 sm:h-11 sm:w-11"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-all hover:border-pine-400 hover:bg-pine-600 sm:h-11 sm:w-11"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
 
                   <div
                     ref={thumbStripRef}
-                    className="no-scrollbar relative flex flex-1 items-center gap-2.5 overflow-x-auto pb-0.5"
+                    className="no-scrollbar relative flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-0.5 sm:gap-2.5"
                   >
                     {mediaItems.map((item, idx) => {
                       const isActive = idx === slideIdx;
@@ -359,7 +407,7 @@ export default function ProjectModal({ work, onClose }: ProjectModalProps) {
                     type="button"
                     onClick={goNext}
                     aria-label="Next media"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-all hover:border-pine-400 hover:bg-pine-600 sm:h-11 sm:w-11"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-all hover:border-pine-400 hover:bg-pine-600 sm:h-11 sm:w-11"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>

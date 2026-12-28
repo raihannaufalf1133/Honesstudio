@@ -227,11 +227,6 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
       },
       {
         type: "image",
-        src: "/porto/2_Le_Cordon_Bleu__Alumni_Gathering_130_years_anniversary/IMG_5689.jpg",
-        alt: "Plated dishes served during the Le Cordon Bleu 130th Anniversary showcase",
-      },
-      {
-        type: "image",
         src: "/porto/2_Le_Cordon_Bleu__Alumni_Gathering_130_years_anniversary/IMG_4993.jpg",
         alt: "Le Cordon Bleu 130 Year Anniversary Legacy of Excellence stage",
       },
@@ -294,7 +289,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
       "Culinary Stills",
       "Alumni Portraits",
     ],
-    metrics: "1 Recap Video · 12 Editorial Stills",
+    metrics: "1 Recap Video · 11 Editorial Stills",
   },
   {
     id: "nkg-world-of-coffee-2025",
