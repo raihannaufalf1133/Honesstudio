@@ -14,6 +14,7 @@
 .DS_Store
 *.pem
 *.zip
+/src/assets/porto/
 
 # debug
 npm-debug.log*
